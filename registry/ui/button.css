@@ -82,6 +82,8 @@
     ) {
     background-color: transparent;
     box-shadow: none;
+    /* Ghost text is already muted at rest, so a disabled one also fades to read as unavailable. */
+    opacity: 0.5;
   }
   /* Loading keeps the exact width: the label stays in flow but invisible. */
   [data-slot="button-label"] {
@@ -98,6 +100,14 @@
     inset: 0;
     display: grid;
     place-items: center;
+  }
+  /* Toggle groups: 28px items with a mouse, 30px on touch with a 44px band, whatever the item size prop. */
+  [data-toggle-group] > [data-slot="button"] { height: 28px !important; min-height: 0 !important; }
+  [data-toggle-group] > [data-slot="button"][data-size="icon"] { width: 32px !important; }
+  @media (pointer: coarse), (max-width: 767px) {
+    [data-toggle-group] > [data-slot="button"] { height: 30px !important; }
+    [data-toggle-group] > [data-slot="button"][data-size="icon"] { width: 36px !important; }
+    [data-toggle-group] > [data-slot="button"]::after { content: ""; position: absolute; inset: -7px 0; }
   }
   [data-slot="button-feedback"] {
     display: inline-flex;
@@ -122,9 +132,21 @@
   }
   [data-slot="button"][data-action-phase="error"] {
     color: var(--danger);
+    animation: caliper-action-shake 360ms var(--ease-out);
+  }
+  [data-slot="bulk-bar"] [data-slot="button"] {
+    --b-bg: transparent;
+    --b-bg-hover: color-mix(in srgb, var(--primary-foreground) 12%, transparent);
+    --b-bg-press: color-mix(in srgb, var(--primary-foreground) 18%, transparent);
+    --b-fg: var(--primary-foreground);
+    --b-shadow: none;
+    --b-shadow-press: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    [data-slot="button"][data-action-phase="error"] {
+      animation: none !important;
+    }
     [data-slot="button"],
     [data-slot="button-feedback"] {
       transition: none;
@@ -149,5 +171,10 @@
     --b-fg: var(--foreground);
     --b-shadow: var(--shadow-sunken);
     --b-shadow-press: var(--shadow-sunken);
+  }
+  @keyframes caliper-action-shake {
+    20% { translate: -4px 0; }
+    45% { translate: 3px 0; }
+    70% { translate: -2px 0; }
   }
 }

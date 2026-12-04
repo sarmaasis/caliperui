@@ -6,7 +6,6 @@ import {
   ChartTable,
   ChartMessage,
   ChartLegend,
-  ChartReadout,
   chartColor,
   numberText,
   pathFor,
@@ -92,7 +91,7 @@ export function LineChart({
       aria-label={label}
       data-slot="line-chart"
       aria-busy={loading}
-      className={cn("min-w-0", className)}
+      className={cn("w-full min-w-0", className)}
     >
       <figcaption className="mb-3 text-xs font-medium text-muted-foreground">{label}</figcaption>
       <ChartLegend
@@ -128,7 +127,8 @@ export function LineChart({
               aria-valuetext={text}
               data-slot="chart-plot"
               className="relative touch-pan-y outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              onFocus={() => setReading(data.length - 1)}
+              // Keeps a point a touch already chose: iOS Safari focuses the chart after the tap that picked it.
+              onFocus={() => setReading((current) => current ?? data.length - 1)}
               onBlur={() => setReading(null)}
               onKeyDown={(event) => {
                 const next = pointKey(event, index, data.length);
@@ -152,15 +152,17 @@ export function LineChart({
                 );
               }}
               onPointerLeave={(event) => {
+                // A touch fires leave right after up; only a mouse leaving clears the reading.
                 if (
+                  event.pointerType === "mouse" &&
                   !event.currentTarget.hasPointerCapture(event.pointerId) &&
                   document.activeElement !== event.currentTarget
                 )
                   setReading(null);
               }}
               onPointerUp={(event) => {
+                // A touch keeps its point after the finger lifts, so a tap can be read; the next touch moves it.
                 event.currentTarget.releasePointerCapture(event.pointerId);
-                if (event.pointerType !== "mouse") setReading(null);
               }}
             >
               <svg
@@ -176,8 +178,9 @@ export function LineChart({
                     x2="600"
                     y1={y}
                     y2={y}
-                    stroke="var(--border)"
-                    strokeDasharray="2 4"
+                    stroke="color-mix(in srgb, var(--border) 70%, transparent)"
+                    strokeDasharray="1 5"
+                    strokeLinecap="round"
                   />
                 ))}
                 {band && (
@@ -219,7 +222,7 @@ export function LineChart({
                     <>
                       <defs>
                         <linearGradient id={washId} x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0" stopColor={color} stopOpacity="0.3" />
+                          <stop offset="0" stopColor={color} stopOpacity="0.14" />
                           <stop offset="1" stopColor={color} stopOpacity="0" />
                         </linearGradient>
                       </defs>
@@ -248,7 +251,8 @@ export function LineChart({
                       }
                       fill="none"
                       stroke={item.color ?? chartColor(i)}
-                      strokeWidth="2"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
                       vectorEffect="non-scaling-stroke"
                       pathLength="1"
                     />
@@ -299,6 +303,23 @@ export function LineChart({
                     ),
                 )}
               </svg>
+              {datum && (() => {
+                // Where the crosshair is, as a share of the width; past 60% the card sits on the line's left.
+                const at = ((datum.x ?? index!) - (data[0].x ?? 0)) / ((data.at(-1)?.x ?? data.length - 1) - (data[0].x ?? 0) || 1);
+                return (
+                  <div aria-hidden="true" data-slot="chart-tip" data-flip={at > 0.6 || undefined} style={{ left: `${at * 100}%` }}>
+                    <span data-slot="chart-tip-label">{datum.label}</span>
+                    {visible.map((item, i) => (
+                      <span key={item.id} data-slot="chart-tip-row">
+                        <i style={{ background: item.color ?? chartColor(i) }} />
+                        <span>{item.label}</span>
+                        <strong>{datum.values[item.id] === undefined ? "—" : `${numberText(datum.values[item.id]!)} ${unit}`}</strong>
+                      </span>
+                    ))}
+                    {datum.event && <span data-slot="chart-tip-event">{datum.event}</span>}
+                  </div>
+                );
+              })()}
             </div>
             <div
               aria-hidden="true"
@@ -316,34 +337,18 @@ export function LineChart({
                   {data[i].label}
                 </span>
               ))}
+              {datum && (() => {
+                // The point being read gets its own label on the axis, over the ticks, gliding with the crosshair.
+                const at = ((datum.x ?? index!) - (data[0].x ?? 0)) / ((data.at(-1)?.x ?? data.length - 1) - (data[0].x ?? 0) || 1);
+                return (
+                  <span data-slot="chart-axis-pill" style={{ left: `${at * 100}%`, translate: at < 0.06 ? "0" : at > 0.94 ? "-100%" : "-50%" }}>
+                    {datum.label}
+                  </span>
+                );
+              })()}
             </div>
           </div>
-          <ChartReadout>
-            {datum ? (
-              <>
-                <span className="font-medium">{datum.label}</span>
-                <div className="flex flex-wrap gap-x-4">
-                  {visible.map((item) => (
-                    <span key={item.id}>
-                      {item.label}{" "}
-                      <strong className="font-medium tabular-nums">
-                        {datum.values[item.id] === undefined
-                          ? "—"
-                          : numberText(datum.values[item.id]!)}{" "}
-                        {unit}
-                      </strong>
-                    </span>
-                  ))}
-                  {datum.event && <span>{datum.event}</span>}
-                </div>
-              </>
-            ) : (
-              <span className="text-muted-foreground">
-                Hover, drag, or use arrow keys to read a point.
-                {!visible.length ? " All series hidden." : ""}
-              </span>
-            )}
-          </ChartReadout>
+          {!visible.length && <p className="mt-3 text-xs text-muted-foreground">All series hidden.</p>}
         </>
       )}
       <ChartTable

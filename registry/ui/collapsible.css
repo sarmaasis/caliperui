@@ -1,0 +1,6 @@
+/* collapsible.tsx's styles; it imports this file. Edit freely. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  [data-slot="collapsible"] { background-color: var(--surface); }
+}

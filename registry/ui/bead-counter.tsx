@@ -62,7 +62,7 @@ export function BeadCounter({ value, defaultValue = 0, onValueChange, max = 8, l
         ))}
       </span>
       <span data-slot="bdc-read" aria-hidden="true">
-        {current} of {total}
+        <strong>{current}</strong> of {total}
       </span>
     </div>
   );

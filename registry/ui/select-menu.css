@@ -53,7 +53,7 @@
     gap: 10px;
     height: 36px;
     padding: 0 10px;
-    border-radius: var(--radius-control);
+    border-radius: 8px;
     font-size: 14px;
     cursor: default;
     transition: background-color var(--duration-fast) var(--ease-out);

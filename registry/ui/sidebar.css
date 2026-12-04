@@ -9,6 +9,9 @@
   [data-slot="sidebar"][data-collapsed] {
     width: 4rem;
   }
+  @media (max-width: 480px) {
+    [data-slot="sidebar"]:not([data-collapsed]) { width: 11rem; }
+  }
   [data-slot="sidebar-label"] {
     display: grid;
     grid-template-columns: 1fr;
@@ -23,13 +26,28 @@
     grid-template-columns: 0fr;
     opacity: 0;
   }
+  [data-slot="sidebar-pill"] {
+    position: absolute;
+    top: 0;
+    inset-inline: 0.5rem;
+    z-index: -1;
+    border-radius: 8px;
+    background: var(--selected);
+    transition:
+      transform var(--duration-normal) var(--ease-settle),
+      height var(--duration-normal) var(--ease-settle);
+  }
+  [data-slot="sidebar-item"] {
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  @media (hover: hover) {
+    [data-slot="sidebar-item"]:not([aria-current="page"]):hover { background: color-mix(in oklab, var(--muted) 70%, transparent); color: var(--foreground); }
+  }
+  [data-slot="sidebar-item"]:active { background: var(--raised-press); }
 
   @media (prefers-reduced-motion: reduce) {
     [data-slot="sidebar"] {
       transition-duration: 400ms;
     }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    [data-slot="sidebar"] [aria-current="page"] { animation: caliper-select-in var(--duration-normal) var(--ease-out) both; }
   }
 }

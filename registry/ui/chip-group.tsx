@@ -3,6 +3,7 @@
 import { useState, type KeyboardEvent } from "react";
 import { cn } from "./lib/cn";
 import "./shared/chip-option.css";
+import "./chip-group.css";
 
 export type ChipOption = { value: string; label: string; disabled?: boolean };
 
@@ -76,7 +77,7 @@ export function ChipGroup({
               aria-checked={selection === "single" ? on : undefined}
               aria-pressed={selection === "multiple" ? on : undefined}
               aria-disabled={option.disabled || undefined}
-              className="h-[var(--control-height)] rounded-full border border-border px-3 text-sm font-medium outline-none hover:bg-muted focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-checked:border-accent aria-checked:bg-accent aria-checked:text-accent-foreground aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground aria-disabled:opacity-45"
+              className="h-[var(--control-height)] rounded-full border border-border bg-surface px-3 text-sm font-medium outline-none hover:bg-muted focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-checked:border-accent aria-checked:bg-accent aria-checked:text-accent-foreground aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-foreground aria-disabled:opacity-45"
               onClick={() => toggle(option)}
             >
               {option.label}

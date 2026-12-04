@@ -122,7 +122,7 @@ export function DateRangePicker({
                 <button
                   key={preset.id}
                   type="button"
-                  className="h-8 rounded-full border border-border px-3 text-xs font-medium outline-none hover:bg-muted focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring"
+                  className="h-8 rounded-full border border-border bg-surface px-3 text-xs font-medium outline-none hover:bg-muted focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring"
                   onClick={() => {
                     setDraft({ start: preset.start, end: preset.end });
                     const parsed = parseISODate(preset.start);

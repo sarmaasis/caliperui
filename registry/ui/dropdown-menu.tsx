@@ -1,14 +1,21 @@
 "use client";
 
 import * as Primitive from "@radix-ui/react-dropdown-menu";
-import { Check, Circle } from "lucide-react";
+import { Check } from "lucide-react";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { GlideHighlight, useHighlightedGlide } from "./glide-highlight";
 import { cn } from "./lib/cn";
 import "./shared/dropdown-content.css";
 import "./dropdown-menu.css";
 
-export const DropdownMenu = Primitive.Root;
+/**
+ * Non-modal by default, like menus across the web: the page keeps scrolling and a press outside closes the menu.
+ * A modal menu locks scroll and blocks pointer events on <body>, which re-styles and re-lays out the whole page on
+ * every open (about four times the cost). Pass `modal` to block the page while it is open.
+ */
+export function DropdownMenu({ modal = false, ...props }: ComponentProps<typeof Primitive.Root>) {
+  return <Primitive.Root modal={modal} {...props} />;
+}
 export const DropdownMenuTrigger = Primitive.Trigger;
 export const DropdownMenuGroup = Primitive.Group;
 export const DropdownMenuRadioGroup = Primitive.RadioGroup;
@@ -18,10 +25,15 @@ export function DropdownMenuContent({
   sideOffset = 8,
   collisionPadding = 16,
   children,
+  onEscapeKeyDown,
+  onCloseAutoFocus,
   ...props
 }: ComponentProps<typeof Primitive.Content>) {
   const [content, setContent] = useState<HTMLDivElement | null>(null);
   const box = useHighlightedGlide(content);
+  /* Escape always returns focus to the trigger. A non-modal menu otherwise skips that after any press outside,
+     including one made while the previous menu was still fading out. */
+  const escaped = useRef(false);
   return (
     <Primitive.Portal>
       <Primitive.Content
@@ -29,8 +41,22 @@ export function DropdownMenuContent({
         data-slot="dropdown-content"
         sideOffset={sideOffset}
         collisionPadding={collisionPadding}
+        onEscapeKeyDown={(event) => {
+          escaped.current = true;
+          onEscapeKeyDown?.(event);
+        }}
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event);
+          // The content is labelled by its trigger.
+          const trigger = escaped.current && !event.defaultPrevented && content ? document.getElementById(content.getAttribute("aria-labelledby") ?? "") : null;
+          if (trigger) {
+            event.preventDefault();
+            trigger.focus();
+          }
+          escaped.current = false;
+        }}
         className={cn(
-          "relative z-50 min-w-56 max-w-[calc(100vw-2rem)] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto rounded-surface border border-border bg-elevated p-1 text-[13px] text-foreground shadow-overlay outline-none",
+          "relative z-50 min-w-48 max-w-[calc(100vw-2rem)] max-h-[var(--radix-dropdown-menu-content-available-height)] overflow-y-auto rounded-[20px] border border-border bg-elevated p-1 text-[13px] text-foreground shadow-overlay outline-none",
           className,
         )}
         {...props}
@@ -44,7 +70,7 @@ export function DropdownMenuContent({
 
 /** Row anatomy shared by every menu: dropdown, menubar and context menus. */
 export const menuItemClass =
-  "relative z-10 flex min-h-[34px] max-md:min-h-[var(--control-height)] cursor-default select-none items-center gap-2.5 rounded-control px-2.5 text-[13px] font-normal outline-none data-[highlighted]:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-45 data-[variant=destructive]:text-destructive [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-[variant=destructive]:[&_svg]:text-destructive";
+  "relative z-10 flex min-h-9 max-md:min-h-[var(--control-height)] cursor-default select-none items-center gap-2.5 rounded-2xl px-3 text-[13px] font-normal outline-none data-[highlighted]:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-45 data-[variant=destructive]:text-destructive [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-[variant=destructive]:[&_svg]:text-destructive";
 
 export function DropdownMenuItem({
   className,
@@ -66,10 +92,10 @@ export function DropdownMenuCheckboxItem({
   return (
     <Primitive.CheckboxItem
       data-slot="dropdown-item"
-      className={cn(menuItemClass, "pl-8", className)}
+      className={cn(menuItemClass, "pr-9", className)}
       {...props}
     >
-      <span className="absolute left-2.5 flex size-4 items-center justify-center">
+      <span className="absolute right-2.5 flex size-4 items-center justify-center">
         <Primitive.ItemIndicator>
           <Check aria-hidden="true" />
         </Primitive.ItemIndicator>
@@ -86,12 +112,12 @@ export function DropdownMenuRadioItem({
   return (
     <Primitive.RadioItem
       data-slot="dropdown-item"
-      className={cn(menuItemClass, "pl-8", className)}
+      className={cn(menuItemClass, "pr-9", className)}
       {...props}
     >
-      <span className="absolute left-2.5 flex size-4 items-center justify-center">
+      <span className="absolute right-2.5 flex size-4 items-center justify-center">
         <Primitive.ItemIndicator>
-          <Circle className="!size-2 fill-current" aria-hidden="true" />
+          <Check aria-hidden="true" />
         </Primitive.ItemIndicator>
       </span>
       {children}

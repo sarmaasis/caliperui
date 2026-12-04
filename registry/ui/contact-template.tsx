@@ -129,7 +129,7 @@ export function ContactTemplate({
             <ul data-slot="contact-channels" aria-label="Who answers what">
               {topics.map((item) => (
                 <li key={item.value}>
-                  <span className="text-[15px] font-medium">{item.label}</span>
+                  <span className="text-sm font-medium">{item.label}</span>
                   <span className="text-[14px] leading-relaxed text-[var(--k-muted)]">{item.response}</span>
                   {item.email && <a href={`mailto:${item.email}`} className="text-[14px] underline underline-offset-4">{item.email}</a>}
                 </li>
@@ -142,7 +142,7 @@ export function ContactTemplate({
               <div className="grid justify-items-start gap-4" role="status">
                 <CircleCheck aria-hidden="true" className="size-8 text-[var(--k-hi)]" />
                 <h2 ref={done} tabIndex={-1} className="m-0 text-[24px] font-medium tracking-[-0.02em] outline-none">Message sent</h2>
-                <p className="m-0 text-[15px] leading-relaxed text-[var(--k-muted)]">
+                <p className="m-0 text-sm leading-relaxed text-[var(--k-muted)]">
                   Thanks, {sent.name.split(" ")[0]}. {topics.find((item) => item.value === sent.topic)?.response} We will reply to <b className="font-medium text-[var(--k-ink)]">{sent.email}</b>.
                 </p>
                 <Button
@@ -207,7 +207,7 @@ export function ContactTemplate({
                   <MapPin />
                 </span>
                 <span className="text-[20px] font-medium tracking-[-0.01em]">{office.city}</span>
-                <address className="text-[15px] not-italic leading-relaxed text-[var(--k-muted)]">{office.address}</address>
+                <address className="text-sm not-italic leading-relaxed text-[var(--k-muted)]">{office.address}</address>
                 {(office.hours || office.timezone) && (
                   <span className="text-[13px] text-[var(--k-muted)]">
                     {office.hours}

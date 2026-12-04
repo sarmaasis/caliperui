@@ -1,0 +1,26 @@
+/* segmented-control.tsx's styles; it imports this file. Edit freely. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* A light track with a white raised pill for the chosen option. Compact on a mouse; on touch the option keeps a
+     44px target through an invisible band, so the drawn control stays small. */
+  [data-slot="segmented"] { background: var(--segment-track); box-shadow: var(--segment-track-ring); }
+  [data-slot="segmented-option"] { height: 28px; }
+  @media (pointer: coarse), (max-width: 767px) {
+    /* The track scrolls when options overflow, which clips; its padding holds the band inside it. */
+    [data-slot="segmented"] { padding-block: 6px; }
+    [data-slot="segmented-option"] { height: 32px; }
+    [data-slot="segmented-option"]::after { content: ""; position: absolute; inset: -6px 0; }
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @layer components {
+    [data-slot="segmented"] {
+      mask-image: linear-gradient(to right, transparent 0, #000 var(--scroll-shadow-start), #000 calc(100% - var(--scroll-shadow-end)), transparent 100%);
+      animation: caliper-segmented-edges linear both; animation-timeline: scroll(self inline);
+    }
+  }
+}
+/* A segmented control that overflows (a phone) fades at the edge it can still scroll to, since its scrollbar is hidden.
+   The scroll timeline is inactive when nothing overflows, so a control that fits keeps hard edges. */
+@keyframes caliper-segmented-edges { 0% { --scroll-shadow-start: 0px; --scroll-shadow-end: 24px; } 8% { --scroll-shadow-start: 24px; } 92% { --scroll-shadow-end: 24px; } 100% { --scroll-shadow-start: 24px; --scroll-shadow-end: 0px; } }

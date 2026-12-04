@@ -137,7 +137,7 @@ export function ErrorTemplate({
           {kind === "503" && (
             <div data-slot="error-panel" role="status">
               {until ? (
-                <p className="m-0 text-[15px]">
+                <p className="m-0 text-sm">
                   {minutes && minutes > 0 ? (
                     <>
                       Back in about <b className="font-medium">{minutes} {minutes === 1 ? "minute" : "minutes"}</b>, at {clock(until)}.
@@ -147,7 +147,7 @@ export function ErrorTemplate({
                   )}
                 </p>
               ) : (
-                <p className="m-0 text-[15px]">We’ll be back shortly.</p>
+                <p className="m-0 text-sm">We’ll be back shortly.</p>
               )}
               <div className="flex flex-wrap gap-2">
                 {onRetry && <RetryButton onRetry={onRetry} label="Check again" />}
@@ -157,7 +157,7 @@ export function ErrorTemplate({
           )}
           {kind === "offline" && (
             <div data-slot="error-panel" role="status" data-online={connected || undefined}>
-              <p className="m-0 flex items-center gap-2 text-[15px]">
+              <p className="m-0 flex items-center gap-2 text-sm">
                 <span data-slot="error-dot" aria-hidden="true" />
                 {connected ? "Connected" : "Waiting for a connection…"}
               </p>
@@ -274,11 +274,11 @@ function AccessRequest({ signedInAs, onRequestAccess }: { signedInAs?: string; o
   useEffect(() => {
     if (state === "sent") done.current?.focus();
   }, [state]);
-  if (!onRequestAccess) return signedInAs ? <p className="m-0 text-[15px] text-[var(--k-muted)]">Signed in as <b className="font-medium text-[var(--k-ink)]">{signedInAs}</b>.</p> : null;
+  if (!onRequestAccess) return signedInAs ? <p className="m-0 text-sm text-[var(--k-muted)]">Signed in as <b className="font-medium text-[var(--k-ink)]">{signedInAs}</b>.</p> : null;
   if (state === "sent")
     return (
       <div data-slot="error-panel">
-        <p ref={done} tabIndex={-1} role="status" className="m-0 text-[15px] outline-none">
+        <p ref={done} tabIndex={-1} role="status" className="m-0 text-sm outline-none">
           Request sent. The owner will get an email, and you’ll hear back at <b className="font-medium">{signedInAs ?? "your address"}</b>.
         </p>
       </div>
@@ -300,7 +300,7 @@ function AccessRequest({ signedInAs, onRequestAccess }: { signedInAs?: string; o
         }
       }}
     >
-      <p id={`${id}-title`} className="m-0 text-[15px]">
+      <p id={`${id}-title`} className="m-0 text-sm">
         Signed in as <b className="font-medium">{signedInAs}</b>
       </p>
       <Field label="Note to the owner" optional error={error} description="Say what you need it for.">

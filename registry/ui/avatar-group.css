@@ -9,12 +9,44 @@
   [data-slot="avatar-group-item"]:first-child {
     margin-inline-start: 0;
   }
+  /* Members past `max` wait folded behind the "+N" chip; on hover they slide in one after another and the chip folds away. */
+  [data-slot="avatar-group-item"][data-extra] {
+    max-width: 0;
+    margin-inline-start: 0;
+    opacity: 0;
+    scale: 0.6;
+    transition:
+      max-width var(--duration-normal) var(--ease-out),
+      margin-inline-start var(--duration-normal) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out),
+      scale var(--duration-normal) var(--ease-settle);
+    transition-delay: calc(var(--i, 0) * 35ms);
+  }
+  [data-slot="avatar-overflow"] {
+    max-width: 2rem;
+    margin-inline-start: -0.5rem;
+    overflow: hidden;
+    transition:
+      max-width var(--duration-normal) var(--ease-out),
+      margin-inline-start var(--duration-normal) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out);
+  }
   @media (hover: hover) and (pointer: fine) {
     [data-slot="avatar-group"]:hover [data-slot="avatar-group-item"] {
       margin-inline-start: 0.25rem;
     }
     [data-slot="avatar-group"]:hover [data-slot="avatar-group-item"]:first-child {
       margin-inline-start: 0;
+    }
+    [data-slot="avatar-group"]:hover [data-slot="avatar-group-item"][data-extra] {
+      max-width: 2rem;
+      opacity: 1;
+      scale: 1;
+    }
+    [data-slot="avatar-group"]:hover [data-slot="avatar-overflow"] {
+      max-width: 0;
+      margin-inline-start: 0;
+      opacity: 0;
     }
   }
 

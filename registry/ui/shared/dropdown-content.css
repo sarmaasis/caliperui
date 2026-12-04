@@ -16,22 +16,46 @@
     transform-origin: var(--radix-dropdown-menu-content-transform-origin);
   }
   [data-slot="dropdown-content"] [data-slot="glide-highlight"] {
-    border-radius: var(--radius-control);
+    border-radius: 16px;
     transition:
       transform var(--duration-fast) var(--ease-out),
       width var(--duration-fast) var(--ease-out),
       height var(--duration-fast) var(--ease-out),
       opacity var(--duration-fast) var(--ease-out);
   }
-  [data-slot="dropdown-content"][data-state="open"] {
-    animation: caliper-dialog-enter var(--duration-normal) var(--ease-settle);
+  /* Menus grow out of the trigger edge: a few pixels toward the trigger and .97 scale from Radix's origin, a quick fade
+     and a long, non-overshooting settle. Transitions, not keyframes, so a close that interrupts the open (or a reopen
+     during the close) reverses from where it is. Items follow in a short stagger. */
+  [data-slot="dropdown-content"] {
+    --menu-x: 0px;
+    --menu-y: -6px;
+    transition: opacity 160ms var(--ease-showcase), transform var(--duration-travel) var(--ease-showcase);
   }
+  [data-slot="dropdown-content"][data-side="top"] { --menu-y: 6px; }
+  [data-slot="dropdown-content"][data-side="left"] { --menu-x: 6px; --menu-y: 0px; }
+  [data-slot="dropdown-content"][data-side="right"] { --menu-x: -6px; --menu-y: 0px; }
+  [data-slot="dropdown-content"] [data-slot="dropdown-item"] {
+    transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), scale var(--duration-fast) var(--ease-out),
+      opacity 240ms var(--ease-showcase) var(--menu-delay, 0ms), transform 240ms var(--ease-showcase) var(--menu-delay, 0ms);
+  }
+  [data-slot="dropdown-content"] [data-slot="dropdown-item"]:nth-child(2 of [data-slot="dropdown-item"]) { --menu-delay: 35ms; }
+  [data-slot="dropdown-content"] [data-slot="dropdown-item"]:nth-child(3 of [data-slot="dropdown-item"]) { --menu-delay: 70ms; }
+  [data-slot="dropdown-content"] [data-slot="dropdown-item"]:nth-child(n + 4 of [data-slot="dropdown-item"]) { --menu-delay: 105ms; }
+  @starting-style {
+    [data-slot="dropdown-content"][data-state="open"] { opacity: 0; transform: translate(var(--menu-x), var(--menu-y)) scale(0.97); }
+    [data-slot="dropdown-content"][data-state="open"] [data-slot="dropdown-item"] { opacity: 0; transform: translate(calc(var(--menu-x) * 0.4), calc(var(--menu-y) * 0.4)); }
+  }
+  /* Radix unmounts when the exit animation ends: a no-op keyframe times the exit while the transition draws it. */
   [data-slot="dropdown-content"][data-state="closed"] {
-    animation: caliper-fade-out var(--duration-fast) var(--ease-in) forwards;
+    opacity: 0;
+    transform: translate(calc(var(--menu-x) * 0.5), calc(var(--menu-y) * 0.5)) scale(0.985);
+    transition: opacity 130ms var(--ease-out), transform 130ms var(--ease-out);
+    animation: caliper-menu-exit 130ms linear both;
     pointer-events: none;
   }
-
   @media (prefers-reduced-motion: reduce) {
+    [data-slot="dropdown-content"], [data-slot="dropdown-content"][data-state="closed"] { transform: none; transition: none; }
+    [data-slot="dropdown-content"] [data-slot="dropdown-item"] { transform: none; transition: none; }
     [data-slot="dropdown-item"] {
       transition: none;
     }
@@ -62,7 +86,7 @@
     backdrop-filter: blur(24px) saturate(1.5);
     border-color: color-mix(in srgb, var(--edge-light) 45%, var(--border));
     box-shadow: var(--shadow-overlay), inset 0 1px 0 var(--edge-light);
-    border-radius: 20px;
+    border-radius: var(--radius-surface);
   }
   /* Moving along the bar swaps menus at once: a closing menu that lingered to fade would see focus leave and dismiss the bar. */
   [data-slot="dropdown-content"][data-menubar][data-state="closed"] { animation: none; }

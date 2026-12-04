@@ -2,8 +2,12 @@
 @layer theme, base, components, utilities;
 
 @layer components {
+  /* Crosshair, its dots, the axis label and the hover card share one timing, so they glide between points together. */
   [data-slot="chart-crosshair"] {
-    transition: transform var(--duration-fast) var(--ease-out);
+    transition: transform var(--duration-normal) var(--ease-out);
+  }
+  [data-slot="chart-crosshair"] circle {
+    transition: cy var(--duration-normal) var(--ease-out);
   }
   @media (prefers-reduced-motion: reduce) {
     [data-slot="chart-crosshair"] {

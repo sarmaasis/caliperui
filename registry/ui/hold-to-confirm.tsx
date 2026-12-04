@@ -147,7 +147,7 @@ export function HoldToConfirm({
         if (phase === "draining") setPhase("idle");
       }}
       className={cn(
-        "relative isolate inline-flex h-11 min-w-40 touch-none items-center justify-center gap-2 overflow-hidden rounded-touch bg-danger-fill px-[18px] text-[15px] font-medium text-danger-fill-foreground outline-none select-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "relative isolate inline-flex h-11 min-w-40 touch-none items-center justify-center gap-2 overflow-hidden rounded-touch bg-danger-fill px-[18px] text-sm font-medium text-danger-fill-foreground outline-none select-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         className,
       )}
     >

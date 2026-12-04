@@ -5,7 +5,7 @@
   [data-slot="date-menu"] {
     border: 1px solid var(--border);
     border-radius: var(--radius-overlay);
-    transform-origin: top center;
+    transform-origin: var(--radix-popover-content-transform-origin, top center);
     animation: caliper-menu-enter var(--duration-travel) var(--ease-showcase);
   }
 

@@ -6,8 +6,139 @@
     /* A new dataset moves the bars to their new heights instead of jumping. */
     transition: background-color var(--duration-fast) var(--ease-out), height var(--duration-travel) var(--ease-out);
   }
-
+  /* Bar chart: an instrument, not a dashboard tile. A ruler carries the scale (no grid), bars are square-ended ink and
+     lighter steps of it, and the readout above doubles as the legend. Reading a category tints its lead bar with the
+     accent and draws a hairline from it to the ruler, where an ink tag shows the value. Bars are placed by their box,
+     so layout, orientation, order and data changes all travel. */
+  [data-slot="bar-plot"] { border-radius: 2px; outline: none; }
+  [data-slot="bar-plot"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 8px; }
+  [data-slot="bar-axis"] { position: absolute; inset-block: 0; left: 0; border-left: 1px solid var(--border); }
+  [data-orientation="horizontal"] > [data-slot="bar-plot"] [data-slot="bar-axis"] { inset-block: auto; inset-inline: 0; bottom: 0; border-left: 0; border-bottom: 1px solid var(--border); }
+  [data-slot="bar-tick"] {
+    position: absolute;
+    left: 0;
+    transition: bottom var(--duration-travel) var(--ease-showcase), left var(--duration-travel) var(--ease-showcase);
+  }
+  /* The mark sits outside the ruler: long on a whole step, short between. */
+  [data-slot="bar-tick"]::before { content: ""; position: absolute; left: -6px; width: 6px; border-top: 1px solid var(--border); }
+  [data-slot="bar-tick"][data-base] { right: 0; border-top: 1px solid var(--border); }
+  [data-slot="bar-tick"] > span {
+    position: absolute;
+    right: calc(100% + 10px);
+    translate: 0 -50%;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--muted-foreground);
+    font-family: var(--font-figure); font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  [data-orientation="horizontal"] > [data-slot="bar-plot"] [data-slot="bar-tick"] { bottom: 0; }
+  [data-orientation="horizontal"] > [data-slot="bar-plot"] [data-slot="bar-tick"]::before { top: 100%; left: 0; width: 0; height: 6px; border-top: 0; border-left: 1px solid var(--border); }
+  [data-orientation="horizontal"] > [data-slot="bar-plot"] [data-slot="bar-tick"][data-base] { right: auto; top: 0; border-top: 0; border-left: 1px solid var(--border); }
+  [data-orientation="horizontal"] > [data-slot="bar-plot"] [data-slot="bar-tick"] > span { right: auto; top: calc(100% + 10px); translate: -50% 0; }
+  [data-orientation="horizontal"] > [data-slot="bar-plot"] [data-slot="bar-tick"][data-base] > span { translate: 0 0; }
+  [data-orientation="horizontal"] > [data-slot="bar-plot"] [data-slot="bar-tick"][data-last] > span { translate: -100% 0; }
+  [data-slot="bar-band"] {
+    position: absolute;
+    inset-block: 0;
+    transition: left var(--duration-travel) var(--ease-showcase), top var(--duration-travel) var(--ease-showcase), width var(--duration-travel) var(--ease-showcase), height var(--duration-travel) var(--ease-showcase);
+  }
+  [data-orientation="horizontal"] > [data-slot="bar-plot"] [data-slot="bar-band"] { inset-block: auto; inset-inline: 0; }
+  [data-slot="bar-category"] {
+    position: absolute;
+    top: calc(100% + 10px);
+    inset-inline: 0;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 16px;
+    text-align: center;
+    /* Two lines before an ellipsis, so "North America" survives a phone. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+    color: var(--muted-foreground);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  [data-orientation="horizontal"] > [data-slot="bar-plot"] [data-slot="bar-category"] {
+    top: 50%;
+    right: calc(100% + 12px);
+    left: auto;
+    width: 6.25rem;
+    translate: 0 -50%;
+    font-size: 12px;
+    text-align: end;
+  }
+  [data-slot="bar-band"][data-active] [data-slot="bar-category"] { color: var(--foreground); }
+  [data-slot="bar-chart"] [data-slot="bar"] {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 1px;
+    background-clip: padding-box;
+    transition-property: top, left, width, height, background-color;
+    transition-duration: var(--duration-travel), var(--duration-travel), var(--duration-travel), var(--duration-travel), var(--duration-fast);
+    transition-timing-function: var(--ease-showcase), var(--ease-showcase), var(--ease-showcase), var(--ease-showcase), var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 18ms), calc(var(--i, 0) * 18ms), calc(var(--i, 0) * 18ms), calc(var(--i, 0) * 18ms), 0ms;
+  }
+  /* Real gaps: side by side bars stand 4px apart, piled segments 2px. */
+  [data-layout="grouped"] [data-slot="bar"] { border-inline: 2px solid transparent; }
+  [data-layout="stacked"] [data-slot="bar"] { border-top: 2px solid transparent; }
+  [data-orientation="horizontal"][data-layout="grouped"] [data-slot="bar"] { border-inline: 0; border-block: 2px solid transparent; }
+  [data-orientation="horizontal"][data-layout="stacked"] [data-slot="bar"] { border-top: 0; border-right: 2px solid transparent; }
+  [data-slot="bar-measure"] {
+    position: absolute;
+    z-index: 0;
+    border-top: 1px dashed color-mix(in oklab, var(--foreground) 45%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-fast) var(--ease-out), bottom var(--duration-normal) var(--ease-out), width var(--duration-normal) var(--ease-out), left var(--duration-normal) var(--ease-out), top var(--duration-normal) var(--ease-out);
+  }
+  [data-slot="bar-measure"][data-shown] { opacity: 1; }
+  [data-slot="bar-measure"] > span {
+    position: absolute;
+    right: calc(100% + 4px);
+    top: 0;
+    translate: 0 -50%;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: var(--foreground);
+    box-shadow: 0 0 0 3px var(--background);
+    color: var(--background);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 14px;
+    font-family: var(--font-figure); font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  [data-orientation="horizontal"] > [data-slot="bar-plot"] [data-slot="bar-measure"] { border-top: 0; border-left: 1px dashed color-mix(in oklab, var(--foreground) 45%, transparent); }
+  [data-orientation="horizontal"] > [data-slot="bar-plot"] [data-slot="bar-measure"] > span { top: calc(100% + 4px); right: auto; translate: -50% 0; }
+  /* The readout is the legend at rest and the reading in use; its height never changes, so the plot never jumps. */
+  /* The tick a reading covers steps back so the tag never sits on a number. */
+  [data-slot="bar-plot"][data-reading] [data-slot="bar-tick"] > span { opacity: 0.25; transition: opacity var(--duration-fast) var(--ease-out); }
+  [data-slot="bar-readout"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 16px;
+    min-height: 48px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--muted-foreground);
+  }
+  /* The category heads its own line; the series sit under it, so the label never floats among them. */
+  [data-slot="bar-readout-label"] { flex-basis: 100%; font-size: 12px; line-height: 18px; color: var(--muted-foreground); }
+  [data-slot="bar-readout-value"] { font-size: 20px; line-height: 28px; font-weight: 500; letter-spacing: -0.01em; color: var(--foreground); font-family: var(--font-figure); font-variant-numeric: tabular-nums; }
+  [data-slot="bar-readout-item"] { display: inline-flex; align-items: baseline; gap: 6px; }
+  [data-slot="bar-readout-item"] > i { align-self: center; width: 8px; height: 8px; border-radius: 1px; transition: background-color var(--duration-fast) var(--ease-out); }
+  [data-slot="bar-readout-item"] > strong { font-weight: 500; color: var(--foreground); font-family: var(--font-figure); font-variant-numeric: tabular-nums; }
+  [data-slot="bar-readout-item"][data-total] > strong { font-weight: 600; }
   @media (prefers-reduced-motion: reduce) {
+    [data-slot="bar-chart"] [data-slot="bar"],
+    [data-slot="bar-band"],
+    [data-slot="bar-tick"],
+    [data-slot="bar-measure"],
+    [data-slot="bar-readout-item"] > i { transition: none; animation: none; }
     [data-slot="bar"] {
       transition: none;
     }

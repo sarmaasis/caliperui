@@ -85,8 +85,8 @@ export function AboutTemplate({
                   <li key={milestone.year + milestone.title}>
                     <span data-slot="about-year">{milestone.year}</span>
                     <span className="grid gap-1">
-                      <span className="text-[17px] font-medium">{milestone.title}</span>
-                      {milestone.detail && <span className="text-[15px] leading-relaxed text-[var(--k-muted)]">{milestone.detail}</span>}
+                      <span className="text-base font-medium">{milestone.title}</span>
+                      {milestone.detail && <span className="text-sm leading-relaxed text-[var(--k-muted)]">{milestone.detail}</span>}
                     </span>
                   </li>
                 ))}
@@ -104,7 +104,7 @@ export function AboutTemplate({
               <li key={value.title}>
                 <span data-slot="about-value-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="m-0 text-[20px] font-medium tracking-[-0.01em]">{value.title}</h3>
-                <p className="m-0 text-[15px] leading-relaxed text-[var(--k-muted)]">{value.detail}</p>
+                <p className="m-0 text-sm leading-relaxed text-[var(--k-muted)]">{value.detail}</p>
               </li>
             ))}
           </ol>

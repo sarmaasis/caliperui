@@ -54,7 +54,10 @@ export function Accordion({
               </button>
             </h3>
             <div id={panelId} role="region" aria-labelledby={`${panelId}-trigger`} data-slot="accordion-panel" data-open={open || undefined} inert={open ? undefined : true}>
-              <div className="px-3 pb-3 text-sm leading-6 text-muted-foreground">{item.content}</div>
+              {/* The collapsing box has no padding of its own, or a closed panel would keep it as a strip. */}
+              <div>
+                <div className="px-3 pb-3 text-sm leading-6 text-muted-foreground">{item.content}</div>
+              </div>
             </div>
           </div>
         );

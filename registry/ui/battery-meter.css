@@ -3,7 +3,7 @@
 
 @layer components {
   /* Battery meter: the fill slides in from the left inside a clipped cell; charging adds a sweep of light. */
-  [data-slot="battery-meter"] { --bat-color: var(--foreground); color: var(--foreground); font-size: 13px; font-variant-numeric: tabular-nums; }
+  [data-slot="battery-meter"] { --bat-color: var(--foreground); color: var(--foreground); font-size: 13px; font-family: var(--font-figure); font-variant-numeric: tabular-nums; }
   [data-slot="battery-meter"][data-tone="low"] { --bat-color: var(--warning); }
   [data-slot="battery-meter"][data-tone="critical"] { --bat-color: var(--destructive); }
   [data-slot="battery-meter"][data-charging] { --bat-color: var(--success); }

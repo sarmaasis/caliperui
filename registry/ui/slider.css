@@ -21,61 +21,61 @@
     opacity: 0.6;
   }
 
+  /* A 6px rail filled in the accent up to the value, and a slim ink handle cut out of it: precise, and calm
+     next to fields. Hover and a press grow the handle; focus rings it. The input's 40px height is the hit area. */
   [data-slot="slider"]::-webkit-slider-runnable-track {
-    height: 4px;
-    border-radius: 2px;
+    height: 6px;
+    border-radius: 3px;
     background: linear-gradient(
       to right,
-      var(--accent) 0 var(--fill, 50%),
-      color-mix(in srgb, var(--border-strong) 45%, var(--sunken)) var(--fill, 50%) 100%
+      var(--accent) 0 calc(var(--slider-ratio) * 100%),
+      color-mix(in srgb, var(--border-strong) 40%, var(--sunken)) calc(var(--slider-ratio) * 100%) 100%
     );
-    box-shadow: inset 0 1px 1px rgb(20 20 28 / 12%);
   }
   [data-slot="slider"]::-moz-range-track {
-    height: 4px;
-    border-radius: 2px;
-    background: color-mix(in srgb, var(--border-strong) 45%, var(--sunken));
+    height: 6px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--border-strong) 40%, var(--sunken));
   }
   [data-slot="slider"]::-moz-range-progress {
-    height: 4px;
-    border-radius: 2px;
+    height: 6px;
+    border-radius: 3px;
     background: var(--accent);
   }
   [data-slot="slider"]::-webkit-slider-thumb {
     box-sizing: border-box;
-    width: 20px;
-    height: 20px;
+    width: 6px;
+    height: 22px;
     margin-top: -8px;
     appearance: none;
     border: 0;
-    border-radius: 50%;
-    background: var(--raised);
-    box-shadow: var(--shadow-raised);
+    border-radius: 3px;
+    background: var(--foreground);
+    /* A ring in the page colour cuts the handle out of the rail. */
+    box-shadow: 0 0 0 3px var(--background);
+    /* Shifted back by the distance --slider-ratio has yet to travel, so a jump glides (see Slider). */
+    translate: calc((var(--slider-ratio) - var(--slider-to, var(--slider-ratio))) * (var(--slider-track, 0px) - 6px)) 0;
     transition: transform 200ms var(--ease-settle);
   }
   [data-slot="slider"]::-moz-range-thumb {
     box-sizing: border-box;
-    width: 20px;
-    height: 20px;
+    width: 6px;
+    height: 22px;
     border: 0;
-    border-radius: 50%;
-    background: var(--raised);
-    box-shadow: var(--shadow-raised);
+    border-radius: 3px;
+    background: var(--foreground);
+    box-shadow: 0 0 0 3px var(--background);
+    translate: calc((var(--slider-ratio) - var(--slider-to, var(--slider-ratio))) * (var(--slider-track, 0px) - 6px)) 0;
     transition: transform 200ms var(--ease-settle);
   }
-  [data-theme="dark"] [data-slot="slider"]::-webkit-slider-thumb,
-  :root[data-theme="dark"] [data-slot="slider"]::-webkit-slider-thumb {
-    background: var(--foreground);
+  /* A press on the track or an arrow key glides; a drag removes data-glide and follows the pointer exactly. */
+  [data-slot="slider"][data-glide] { transition: --slider-ratio var(--duration-normal) var(--ease-out); }
+  @media (hover: hover) {
+    [data-slot="slider"]:hover:not(:disabled)::-webkit-slider-thumb { transform: scale(1.2, 1.1); }
+    [data-slot="slider"]:hover:not(:disabled)::-moz-range-thumb { transform: scale(1.2, 1.1); }
   }
-  [data-theme="dark"] [data-slot="slider"]::-moz-range-thumb {
-    background: var(--foreground);
-  }
-  [data-slot="slider"]:active:not(:disabled)::-webkit-slider-thumb {
-    transform: scale(1.12);
-  }
-  [data-slot="slider"]:active:not(:disabled)::-moz-range-thumb {
-    transform: scale(1.12);
-  }
+  [data-slot="slider"]:active:not(:disabled)::-webkit-slider-thumb { transform: scale(1.35, 1.2); }
+  [data-slot="slider"]:active:not(:disabled)::-moz-range-thumb { transform: scale(1.35, 1.2); }
   [data-slot="slider"]:focus-visible {
     outline: none;
   }
@@ -120,3 +120,6 @@
     }
   }
 }
+
+/* The slider's position as a number, registered so a jump can transition. */
+@property --slider-ratio { syntax: "<number>"; inherits: true; initial-value: 0.5; }

@@ -1,0 +1,67 @@
+/* activity-indicator.tsx's styles; it imports this file. Edit freely. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* Activity indicator. The bar and ring draw the done part as a thin trace over a 2px hairline track; the trace lies
+     flat when done. The cradle hangs ink balls from hairlines and swings the ends in turn with pendulum timing. */
+  [data-slot="activity-indicator"] { --ai-track: color-mix(in oklab, var(--foreground) 14%, transparent); color: var(--foreground); }
+  [data-slot="activity-indicator"][data-paused] :is([data-slot="ai-wave"], [data-slot="ai-fill"], [data-slot="ai-arc"], [data-slot="ai-ball"]) { animation-play-state: paused; }
+  [data-slot="ai-bar"] { position: relative; flex: 1; min-width: 0; height: 10px; }
+  [data-slot="ai-fill"] { position: absolute; inset: 0 auto 0 0; width: var(--ai-pct); transition: width var(--duration-deliberate) var(--ease-out); }
+  [data-slot="ai-fill"] > [data-slot="ai-wave"] {
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10'%3E%3Cpath d='M0 5C4.5 1.5 9.5 1.5 14 5S23.5 8.5 28 5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 0 50% / 28px 10px repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10'%3E%3Cpath d='M0 5C4.5 1.5 9.5 1.5 14 5S23.5 8.5 28 5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 0 50% / 28px 10px repeat-x;
+    animation: ai-travel 1.4s linear infinite;
+    transition: opacity var(--duration-deliberate) var(--ease-out);
+  }
+  [data-slot="ai-fill"] > [data-slot="ai-flat"] { position: absolute; inset: 4px 0; border-radius: 1px; background: currentColor; opacity: 0; transition: opacity var(--duration-deliberate) var(--ease-out); }
+  [data-slot="ai-rest"] { position: absolute; top: 4px; right: 0; bottom: 4px; left: min(100%, calc(var(--ai-pct) + 6px)); border-radius: 1px; background: var(--ai-track); transition: left var(--duration-deliberate) var(--ease-out); }
+  [data-slot="activity-indicator"][data-done] [data-slot="ai-wave"] { opacity: 0; }
+  [data-slot="activity-indicator"][data-done] [data-slot="ai-flat"] { opacity: 1; }
+  [data-slot="activity-indicator"][data-variant="bar"][data-indeterminate] [data-slot="ai-bar"] { overflow: hidden; }
+  [data-slot="activity-indicator"][data-variant="bar"][data-indeterminate] [data-slot="ai-fill"] { width: 28%; animation: ai-sweep 1.6s var(--ease-in-out) infinite; }
+  [data-slot="activity-indicator"][data-variant="bar"][data-indeterminate] [data-slot="ai-rest"] { left: 0; }
+  [data-slot="ai-value"] { min-width: 4ch; font-size: 12px; line-height: 16px; text-align: right; color: var(--muted-foreground); font-family: var(--font-figure); font-variant-numeric: tabular-nums; }
+  [data-slot="activity-indicator"][data-variant="ring"] [data-slot="ai-value"] { position: absolute; min-width: 0; font-weight: 500; text-align: center; color: var(--foreground); }
+  [data-slot="activity-indicator"][data-variant="ring"] > svg { rotate: -90deg; overflow: visible; }
+  [data-slot="ai-track"] { stroke: var(--ai-track); stroke-linecap: round; transition: stroke-dasharray var(--duration-deliberate) var(--ease-out); }
+  [data-slot="ai-arc"] { transform-box: fill-box; transform-origin: center; transition: stroke-dasharray var(--duration-deliberate) var(--ease-out); }
+  path[data-slot="ai-wave"] { stroke: currentColor; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; animation: ai-turn 9s linear infinite; transition: opacity var(--duration-deliberate) var(--ease-out); }
+  circle[data-slot="ai-flat"] { stroke: currentColor; opacity: 0; transition: opacity var(--duration-deliberate) var(--ease-out); }
+  [data-slot="activity-indicator"][data-variant="ring"][data-indeterminate] [data-slot="ai-arc"] { animation: ai-turn 1.2s linear infinite; }
+  [data-slot="activity-indicator"][data-variant="cradle"] { --ai-r: 5px; --ai-len: 22px; }
+  [data-slot="activity-indicator"][data-variant="cradle"][data-size="sm"] { --ai-r: 3.5px; --ai-len: 14px; }
+  [data-slot="activity-indicator"][data-variant="cradle"][data-size="lg"] { --ai-r: 7px; --ai-len: 32px; }
+  [data-slot="ai-cradle"] { position: relative; display: flex; padding-top: 1px; }
+  [data-slot="ai-cradle"]::before { content: ""; position: absolute; inset: 0 calc(var(--ai-r) * -0.75) auto; height: 1px; background: var(--border-strong); }
+  [data-slot="ai-ball"] {
+    position: relative;
+    flex: none;
+    width: calc(var(--ai-r) * 2);
+    height: calc(var(--ai-len) + var(--ai-r) * 2);
+    transform-origin: 50% 0;
+    background: linear-gradient(var(--border-strong), var(--border-strong)) 50% 0 / 1px var(--ai-len) no-repeat;
+  }
+  [data-slot="ai-ball"]::after { content: ""; position: absolute; inset: auto 0 0; aspect-ratio: 1; border-radius: 50%; background: currentColor; }
+  [data-slot="ai-ball"][data-end="start"] { animation: ai-swing-start 1.2s infinite; }
+  [data-slot="ai-ball"][data-end="end"] { animation: ai-swing-end 1.2s infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="ai-fill"] > [data-slot="ai-wave"], path[data-slot="ai-wave"] { opacity: 0; animation: none; }
+    [data-slot="ai-fill"] > [data-slot="ai-flat"], circle[data-slot="ai-flat"] { opacity: 1; }
+    /* The sweep is how an unknown amount says it is busy, so it keeps moving, slower. */
+    [data-slot="activity-indicator"][data-variant="bar"][data-indeterminate] [data-slot="ai-fill"] { animation-duration: 3.2s; }
+    [data-slot="activity-indicator"][data-variant="ring"][data-indeterminate] [data-slot="ai-arc"] { animation-duration: 2.4s; }
+    [data-slot="ai-ball"][data-end] { animation: none; }
+    [data-slot="ai-ball"][data-end="start"] { rotate: 20deg; }
+  }
+  @keyframes ai-travel { to { -webkit-mask-position: 28px 50%; mask-position: 28px 50%; } }
+  @keyframes ai-sweep { from { translate: -100% 0; } to { translate: 360% 0; } }
+  @keyframes ai-turn { to { rotate: 360deg; } }
+  /* Each swing eases out going up and in coming down; each end takes half the cycle. */
+  @keyframes ai-swing-start { 0% { rotate: 0deg; animation-timing-function: ease-out; } 25% { rotate: 32deg; animation-timing-function: ease-in; } 50%, 100% { rotate: 0deg; } }
+  @keyframes ai-swing-end { 0%, 50% { rotate: 0deg; animation-timing-function: ease-out; } 75% { rotate: -32deg; animation-timing-function: ease-in; } 100% { rotate: 0deg; } }
+}

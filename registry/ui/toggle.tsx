@@ -9,6 +9,7 @@ import {
   type ComponentProps,
   type KeyboardEvent,
 } from "react";
+import { cn } from "./lib/cn";
 import { Button, type ButtonProps } from "./button";
 import { ButtonGroup } from "./button-group";
 import "./toggle.css";
@@ -76,6 +77,7 @@ export function ToggleGroup({
   disabled,
   onKeyDown,
   children,
+  className,
   ...props
 }: ToggleGroupProps) {
   const [own, setOwn] = useState(defaultValue);
@@ -131,6 +133,10 @@ export function ToggleGroup({
       <ButtonGroup
         ref={root}
         aria-label={label}
+        // A single choice sits on the segmented track (its chosen item wears the white pill); toggles keep the shell.
+        // Both kinds share one item size (toggle.css, data-toggle-group), so a style group and an alignment group match.
+        data-toggle-group={type}
+        className={cn(type === "single" && "bg-[var(--segment-track)] shadow-[var(--segment-track-ring)]", className)}
         onKeyDown={keys}
         onFocusCapture={(event) => {
           // A click or Tab landing on an item makes it the tab stop too.

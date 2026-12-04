@@ -1,8 +1,8 @@
 /* Caliper UI: semantic roles, shared by copied components and the playground.
    Theme and density also resolve on any element with data-theme / data-density,
    so a preview region can switch independently of the page.
-   Values follow docs/DESIGN-SYSTEM.md: flat fills carry depth, the primary action is ink,
-   one accent (default Sky) marks selection and data, three shadows. Names are unchanged
+   Values follow docs/DESIGN-SYSTEM.md: flat fills carry depth, the primary action and selection
+   follow one accent (neutral ink by default; blue leads the data), three shadows. Names are unchanged
    so installed parts keep working; the retired material tokens now resolve to flat values. */
 :root,
 [data-theme="light"] {
@@ -16,7 +16,8 @@
   --chart-5: oklch(0.6 0.2 355);
   --chart-6: oklch(0.62 0 0);
   /* Neutrals: page, stage, tile, field. */
-  --background: #f4f4f5;
+  /* Near-white ground with very light greys (2026-12-01): grey only where it separates, white elsewhere. */
+  --background: #fafafa;
   --foreground: #0a0a0b;
   --surface: #ffffff;
   --elevated: #ffffff;
@@ -24,16 +25,16 @@
   --edge-light: rgb(255 255 255 / 80%);
   --edge-glow: rgb(20 20 28 / 8%);
   --blur-overlay: 20px;
-  --muted: #e9e9ec;
+  --muted: #f4f4f6;
   --muted-foreground: #5f5f68;
   /* The second tone of a two-tone headline, placeholders and keycaps, and the lifted part of a control (segment, thumb). */
-  --foreground-2: #8e8e96;
+  --foreground-2: #74747d;
   --faint: #6c6c75;
   --knob: #ffffff;
   --border: rgb(0 0 0 / 8%);
   --border-strong: #8a8a94;
-  /* The customer's accent: neutral by default (ink here, near-white in the dark block), so the library is monochrome until
-     a hue is picked. Change the seven --accent* values and --chart-accent here and in the dark block together (the docs'
+  /* The customer's accent: neutral by default (ink here, near-white in the dark block; back from Electric blue on
+     2026-12-03, docs/UIARC-PARITY.md §2.2), so selection and the primary action are ink and colour is opt-in. Change the seven --accent* values and --chart-accent here and in the dark block together (the docs'
      Customize panel copies a ready block). Light: --accent is a deep fill with white text at 4.5:1. Dark: --accent is a
      lighter tone of the hue with dark text at 4.5:1. --accent-text reads at 4.6:1 as text on every ground. --chart-accent
      leads the chart series (a calm blue while the accent is neutral, so data still reads as data). */
@@ -43,14 +44,17 @@
   --accent-press: #000000;
   --accent-text: #27272a;
   --accent-soft: rgb(24 24 27 / 8%);
-  --chart-accent: #2f6fdb;
+  --chart-accent: #2e6bf5;
   /* The accent's deep tone (its white-text fill) in both themes, for surfaces that always carry white: avatar orbs. */
   --accent-deep: #4b4b52;
-  /* The primary action is ink. */
-  --primary: #0a0a0b;
-  --primary-foreground: #ffffff;
-  --primary-hover: #2a2a2e;
-  --primary-press: #000000;
+  /* The primary action follows the accent. */
+  /* A chosen option (segmented, tabs, pressed chips) is neutral ink, so blue stays for the one main action and for data. */
+  --choice: #18181b;
+  --choice-foreground: #ffffff;
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-foreground);
+  --primary-hover: var(--accent-hover);
+  --primary-press: var(--accent-press);
   /* Status tints are opaque on purpose: contrast tools and nested surfaces read one colour, not an alpha. */
   /* Brand marks (today, now, active, drag) follow the accent; in light they use its readable tone. */
   --brand: var(--accent-text);
@@ -75,9 +79,10 @@
   --shadow-resting: 0 1px 2px rgb(20 20 28 / 5%), 0 4px 16px -6px rgb(20 20 28 / 9%);
   --shadow-control: none;
   /* Rounder and lifted (2026-10-21): controls 16, inner surfaces 20, cards and overlays 28. */
-  --radius-control: 16px;
-  --radius-surface: 20px;
-  --radius-overlay: 28px;
+  --font-figure: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
+  --radius-control: 10px;
+  --radius-surface: 14px;
+  --radius-overlay: 18px;
   --duration-instant: 0ms;
   --duration-fast: 120ms;
   --duration-normal: 180ms;
@@ -101,12 +106,19 @@
   --nav-height: 40px;
   --row-padding: 16px;
   /* Fills replace materials: a control is a flat fill one step above its ground. */
-  --raised: #e9e9ec;
-  --raised-hover: #dfdfe3;
-  --raised-press: #d6d6db;
-  --sunken: #e9e9ec;
+  --raised: #f0f0f2;
+  --raised-hover: #e8e8eb;
+  --raised-press: #e0e0e4;
+  --sunken: #f0f0f2;
   /* A selected row or item: the customer's accent mixed into the ground, stronger than the hover fill in both themes. */
-  --selected: color-mix(in srgb, var(--accent) 22%, var(--background));
+  --selected: color-mix(in srgb, var(--foreground) 4.5%, var(--background));
+  /* Segmented choices: an outlined track (no fill) and a soft filled pill for the chosen one. Borders, not shadows. */
+  /* Tracks are an object on the page: the surface fill, so they read on any ground (white in light, the dark surface in dark). */
+  --segment-track: var(--surface);
+  --segment-track-ring: inset 0 0 0 1px var(--border);
+  --segment-plate: #f3f3f5;
+  --segment-plate-shadow: inset 0 0 0 1px rgb(20 20 28 / 5%);
+  --segment-on: var(--foreground);
   --danger-fill: #f31260;
   --danger-fill-hover: #e00f58;
   --danger-fill-press: #c70c4d;
@@ -134,8 +146,8 @@
   --tone-fg-l: 0.46;
   --tone-fg-c: 0.13;
   --radius-mark: 8px;
-  --radius-button: 16px;
-  --radius-touch: 16px;
+  --radius-button: 10px;
+  --radius-touch: 12px;
   --motion-press-travel: 1px;
 }
 
@@ -149,19 +161,19 @@
   --chart-4: oklch(0.72 0.12 170);
   --chart-5: oklch(0.72 0.16 355);
   --chart-6: oklch(0.6 0 0);
-  /* A soft near-black in pure grey (no tint): page, stage, tile, field, each a step lighter. */
-  --background: #161616;
+  /* A deep near-black in pure grey (no tint): page, stage, tile, field, each a step lighter, so layers separate. */
+  --background: #0f0f10;
   --foreground: #f5f5f5;
-  --surface: #1b1b1b;
-  --elevated: #212121;
-  --elevated-glass: rgb(33 33 33 / 97%);
+  --surface: #161617;
+  --elevated: #1c1c1e;
+  --elevated-glass: rgb(28 28 30 / 97%);
   --edge-light: rgb(255 255 255 / 16%);
   --edge-glow: rgb(255 255 255 / 8%);
-  --muted: #2a2a2a;
+  --muted: #242426;
   --muted-foreground: #a3a3a3;
-  --foreground-2: #737373;
+  --foreground-2: #8e8e95;
   --faint: #8a8a8a;
-  --knob: #444444;
+  --knob: #3a3a3d;
   --border: rgb(255 255 255 / 8%);
   --border-strong: #7a7a7a;
   --accent: #ececec;
@@ -170,12 +182,15 @@
   --accent-press: #d4d4d4;
   --accent-text: #e4e4e4;
   --accent-soft: rgb(236 236 236 / 12%);
-  --chart-accent: #7aa5f5;
+  /* Data leads in a saturated blue (4.6:1 on the page), not the lighter text tone, so charts do not read washed out. */
+  --chart-accent: #3f77f6;
   --accent-deep: #4b4b52;
-  --primary: #fafafa;
-  --primary-foreground: #0a0a0b;
-  --primary-hover: #e4e4e7;
-  --primary-press: #d4d4d8;
+  --choice: #f4f4f5;
+  --choice-foreground: #111113;
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-foreground);
+  --primary-hover: var(--accent-hover);
+  --primary-press: var(--accent-press);
   --brand: var(--accent);
   --brand-foreground: var(--accent-foreground);
   --river: #c4c4ff;
@@ -193,20 +208,25 @@
   --shadow-overlay: 0 12px 40px rgb(0 0 0 / 40%);
   --shadow-feedback: 0 4px 12px rgb(0 0 0 / 24%);
   --shadow-resting: 0 1px 2px rgb(0 0 0 / 28%), 0 6px 18px -8px rgb(0 0 0 / 50%);
-  --raised: #2a2a2a;
-  --raised-hover: #333333;
-  --raised-press: #1f1f1f;
-  --sunken: #1b1b1b;
+  --raised: #242426;
+  --raised-hover: #2c2c2f;
+  --raised-press: #1b1b1d;
+  --sunken: #131314;
   --shadow-plate: 0 1px 3px rgb(0 0 0 / 40%);
+  --segment-track: var(--surface);
+  --segment-track-ring: inset 0 0 0 1px var(--border);
+  --segment-plate: #262629;
+  --segment-plate-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%);
+  --segment-on: var(--foreground);
   --tone-bg-l: 0.3;
   --tone-bg-c: 0.055;
   --tone-fg-l: 0.84;
   --tone-fg-c: 0.1;
-  --field: #2a2a2a;
+  --field: #1f1f21;
   /* Derived tokens are restated so a dark region inside a light page resolves them against its own values. */
   --brand-subtle: var(--accent-soft);
   --ring: var(--accent-text);
-  --selected: color-mix(in srgb, var(--accent) 24%, var(--background));
+  --selected: color-mix(in srgb, var(--foreground) 10%, var(--background));
   --shadow-field: inset 0 0 0 1px var(--border-strong);
   --shadow-field-hover: inset 0 0 0 1px color-mix(in srgb, var(--border-strong) 60%, var(--foreground));
   --shadow-field-focus: 0 0 0 2px var(--ring);

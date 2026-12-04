@@ -92,7 +92,7 @@ export function LegalTemplate({
           <div data-slot="article-body">
             {summary.length > 0 && (
               <section data-slot="legal-summary" aria-labelledby="legal-summary-title">
-                <h2 id="legal-summary-title" className="m-0 text-[17px] font-medium">The short version</h2>
+                <h2 id="legal-summary-title" className="m-0 text-base font-medium">The short version</h2>
                 <ul>
                   {summary.map((line) => (
                     <li key={line}>{line}</li>
@@ -115,7 +115,7 @@ export function LegalTemplate({
             ))}
             {versions.length > 0 && (
               <section aria-labelledby="legal-history" data-slot="legal-history">
-                <h2 id="legal-history" className="m-0 text-[17px] font-medium">Version history</h2>
+                <h2 id="legal-history" className="m-0 text-base font-medium">Version history</h2>
                 <ol>
                   {versions.map((version) => (
                     <li key={version.date}>
@@ -135,7 +135,7 @@ export function LegalTemplate({
               </section>
             )}
             {contact && (
-              <p className="m-0 border-t border-[var(--k-line)] pt-6 text-[15px] text-[var(--k-muted)]">
+              <p className="m-0 border-t border-[var(--k-line)] pt-6 text-sm text-[var(--k-muted)]">
                 Questions about this policy? Write to <a href={contact.href} className="text-[var(--k-ink)] underline underline-offset-4">{contact.label}</a>.
               </p>
             )}

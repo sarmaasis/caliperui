@@ -5,6 +5,7 @@ import { Avatar } from "./avatar";
 import { cn } from "./lib/cn";
 import "./shared/table-skeleton.css";
 import "./shared/prompt-suggestion.css";
+import "./shared/section-title.css";
 import "./blog-grid.css";
 
 export type BlogPost = {
@@ -83,7 +84,7 @@ export function BlogGrid({
     <section data-slot="blog-grid" aria-label={title} className={cn("@container mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:px-6", className)}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="grid gap-1.5">
-          <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
+          <h2 data-slot="section-title">{title}</h2>
           {description && <p className="text-sm text-muted-foreground">{description}</p>}
         </div>
         {categories.length > 1 && (

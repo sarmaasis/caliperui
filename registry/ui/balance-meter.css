@@ -1,0 +1,41 @@
+/* balance-meter.tsx's styles; it imports this file. Edit freely. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* Balance meter: a hairline scale with a shaded tolerance band; the bubble springs to the reading and overshoots once. */
+  [data-slot="balance-meter"] { max-width: 320px; font-size: 13px; line-height: 20px; color: var(--foreground); }
+  [data-slot="bm-scale"] { position: relative; display: block; height: 28px; container-type: inline-size; }
+  [data-slot="bm-scale"]::before { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--border-strong); }
+  [data-slot="bm-band"] {
+    position: absolute;
+    inset-block: 4px;
+    left: calc(50% - var(--bm-band) * 50%);
+    width: max(2px, calc(var(--bm-band) * 100%));
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--foreground) 7%, transparent);
+    transition: background-color var(--duration-normal) var(--ease-out);
+  }
+  [data-slot="bm-tick"] { position: absolute; top: calc(50% - 4px); left: calc(var(--bm-t) * 100%); width: 1px; height: 8px; translate: -0.5px 0; background: var(--border-strong); }
+  [data-slot="bm-tick"][data-centre] { top: 2px; height: calc(100% - 4px); background: color-mix(in oklab, var(--foreground) 55%, transparent); }
+  [data-slot="bm-bubble"] {
+    position: absolute;
+    top: calc(50% - 6px);
+    left: calc(50% - 11px);
+    width: 22px;
+    height: 12px;
+    border: 1.5px solid var(--foreground);
+    border-radius: 999px;
+    /* Solid, so the scale line and ticks pass behind it rather than through it. */
+    background: var(--background);
+    translate: calc(var(--bm-x) * (50cqw - 11px)) 0;
+    transition: translate 900ms cubic-bezier(0.34, 1.45, 0.55, 1), border-color var(--duration-normal) var(--ease-out);
+  }
+  [data-slot="bm-read"] { text-align: center; color: var(--muted-foreground); font-family: var(--font-figure); font-variant-numeric: tabular-nums; transition: color var(--duration-normal) var(--ease-out); }
+  [data-slot="balance-meter"][data-level] [data-slot="bm-band"] { background: color-mix(in oklab, var(--success) 18%, transparent); }
+  [data-slot="balance-meter"][data-level] [data-slot="bm-bubble"] { border-color: var(--success); }
+  [data-slot="balance-meter"][data-level] [data-slot="bm-read"] { color: var(--success); }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="bm-bubble"], [data-slot="bm-band"], [data-slot="bm-read"] { transition: none; }
+  }
+}

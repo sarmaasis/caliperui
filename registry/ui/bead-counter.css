@@ -3,14 +3,20 @@
 
 @layer components {
   /* Bead counter: slid beads travel one gap to the right, nearest to the boundary first. */
+  /* Bead counter: beads on a rod in a soft tray. Idle beads are white and domed; counted ones take the accent and
+     travel one gap to the right, nearest the boundary first. */
   [data-slot="bead-counter"] { --bdc-w: 28px; --bdc-gap: 56px; width: fit-content; max-width: 100%; color: var(--foreground); font-size: 13px; outline: none; }
-  [data-slot="bead-counter"]:focus-visible [data-slot="bdc-wire"] { outline: 2px solid var(--ring); outline-offset: 4px; }
-  [data-slot="bead-counter"] [data-slot="bdc-wire"] { position: relative; display: flex; align-items: center; width: calc(var(--bdc-n) * var(--bdc-w) + var(--bdc-gap)); height: 40px; border-radius: 12px; }
-  [data-slot="bead-counter"] [data-slot="bdc-wire"]::before { content: ""; position: absolute; inset: 50% 0 auto; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--border-strong); }
-  [data-slot="bead-counter"] [data-slot="bdc-bead"] { position: relative; flex: none; width: var(--bdc-w); height: 28px; border: 1.5px solid var(--border-strong); border-radius: 50%; background: color-mix(in oklab, var(--foreground) 10%, var(--background)); cursor: pointer; transition: translate 380ms var(--ease-settle) var(--bdc-delay), background-color var(--duration-normal) var(--ease-out) var(--bdc-delay); }
+  @media (max-width: 360px) { [data-slot="bead-counter"] { --bdc-gap: 24px; } }
+  [data-slot="bead-counter"]:focus-visible [data-slot="bdc-wire"] { outline: 2px solid var(--ring); outline-offset: 3px; }
+  [data-slot="bead-counter"] [data-slot="bdc-wire"] { position: relative; display: flex; align-items: center; width: calc(var(--bdc-n) * var(--bdc-w) + var(--bdc-gap) + 16px); height: 40px; padding: 0 8px; border-radius: 999px; background: var(--segment-track); box-shadow: inset 0 1px 2px rgb(20 20 28 / 6%); }
+  [data-slot="bead-counter"] [data-slot="bdc-wire"]::before { content: ""; position: absolute; inset: 50% 6px auto; height: 2px; margin-top: -1px; border-radius: 1px; background: color-mix(in oklab, var(--foreground) 22%, transparent); }
+  [data-slot="bead-counter"] [data-slot="bdc-bead"] { position: relative; flex: none; width: var(--bdc-w); height: 28px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--segment-plate), color-mix(in oklab, var(--foreground) 6%, var(--segment-plate)) 75%); box-shadow: 0 1px 2px rgb(20 20 28 / 14%), 0 0 0 0.5px rgb(20 20 28 / 12%); cursor: pointer; transition: translate 380ms var(--ease-settle) var(--bdc-delay), scale var(--duration-fast) var(--ease-out), background-color var(--duration-normal) var(--ease-out) var(--bdc-delay), box-shadow var(--duration-normal) var(--ease-out) var(--bdc-delay); }
   [data-slot="bead-counter"] [data-slot="bdc-bead"]::after { content: ""; position: absolute; inset: -8px -2px; }
-  [data-slot="bead-counter"] [data-slot="bdc-bead"][data-slid] { translate: var(--bdc-gap) 0; border-color: var(--foreground); background: var(--foreground); }
-  [data-slot="bead-counter"] [data-slot="bdc-read"] { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  [data-slot="bead-counter"] [data-slot="bdc-bead"][data-slid] { translate: var(--bdc-gap) 0; background: radial-gradient(circle at 35% 30%, color-mix(in oklab, #fff 38%, var(--accent)), var(--accent) 70%); box-shadow: 0 2px 5px color-mix(in oklab, var(--accent) 35%, transparent), 0 0 0 0.5px color-mix(in oklab, var(--accent) 60%, #000); }
+  @media (hover: hover) { [data-slot="bead-counter"] [data-slot="bdc-bead"]:hover { scale: 1.06; } }
+  [data-slot="bead-counter"] [data-slot="bdc-bead"]:active { scale: 0.94; }
+  [data-slot="bead-counter"] [data-slot="bdc-read"] { color: var(--muted-foreground); font-family: var(--font-figure); font-variant-numeric: tabular-nums; }
+  [data-slot="bead-counter"] [data-slot="bdc-read"] strong { font-size: 15px; font-weight: 600; color: var(--foreground); }
 
   @media (prefers-reduced-motion: reduce) {
     [data-slot="bead-counter"] [data-slot="bdc-bead"] { transition: none; }

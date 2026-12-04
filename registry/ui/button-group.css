@@ -11,4 +11,5 @@
       height var(--duration-normal) var(--ease-out),
       opacity var(--duration-fast) var(--ease-out);
   }
+  [data-slot="button-group"] { background-color: var(--surface); }
 }

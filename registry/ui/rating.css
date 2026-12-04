@@ -31,8 +31,8 @@
   [dir="rtl"] [data-slot="rating-glyph"][data-fill="half"] [data-layer="fill"] { clip-path: inset(0 0 0 50%); }
   [data-slot="rating-word"] { min-width: 6ch; font-size: 13px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
   [data-slot="rating-word"][data-preview] { color: var(--foreground); }
-  [data-slot="rating-value"] { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  [data-slot="rating-count"] { font-size: 13px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+  [data-slot="rating-value"] { font-size: 13px; font-weight: 600; font-family: var(--font-figure); font-variant-numeric: tabular-nums; }
+  [data-slot="rating-count"] { font-size: 13px; color: var(--muted-foreground); font-family: var(--font-figure); font-variant-numeric: tabular-nums; }
 
   @media (prefers-reduced-motion: reduce) {
     [data-slot="rating-settle"][data-pop] { animation: none !important; }

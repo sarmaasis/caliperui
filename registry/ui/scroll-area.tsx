@@ -26,8 +26,10 @@ export function ScrollArea({
     const place = () => {
       const overflow = element.scrollHeight > element.clientHeight + 1;
       const visible = element.clientHeight / Math.max(element.scrollHeight, 1);
-      const height = Math.max(24, visible * element.clientHeight);
-      const travel = Math.max(0, element.clientHeight - height);
+      // The thumb runs in a track inset 4px from the top and bottom edges.
+      const track = element.clientHeight - 8;
+      const height = Math.max(24, visible * track);
+      const travel = Math.max(0, track - height);
       const top = overflow ? (element.scrollTop / (element.scrollHeight - element.clientHeight)) * travel : 0;
       marker.style.height = `${height}px`;
       marker.style.transform = `translateY(${top}px)`;
@@ -55,7 +57,7 @@ export function ScrollArea({
 
   return (
     <div ref={root} data-slot="scroll-area" className={cn("relative h-44 max-w-sm", className)}>
-      <div ref={viewport} tabIndex={0} aria-label={label} data-slot="scroll-viewport" className="h-full overflow-auto pr-3 outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+      <div ref={viewport} tabIndex={0} aria-label={label} data-slot="scroll-viewport" className="h-full overflow-auto rounded-[inherit] outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
         {children}
       </div>
       <span aria-hidden="true" data-slot="scroll-fade" data-edge="top" />

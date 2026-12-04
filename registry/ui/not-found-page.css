@@ -9,7 +9,7 @@
     line-height: 1;
     letter-spacing: -0.04em;
     color: color-mix(in srgb, var(--foreground) 12%, transparent);
-    font-variant-numeric: tabular-nums;
+    font-family: var(--font-figure); font-variant-numeric: tabular-nums;
   }
   [data-slot="suggestion"] {
     display: grid;

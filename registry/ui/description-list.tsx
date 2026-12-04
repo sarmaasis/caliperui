@@ -46,7 +46,7 @@ export function DescriptionList({
   const titleId = useId();
   return (
     <section data-slot="description-list" data-columns={columns} aria-labelledby={title ? titleId : undefined} aria-busy={loading || undefined} className={cn("@container min-w-0", className)}>
-      {title && <h3 id={titleId} className="mb-2 text-sm font-semibold">{title}</h3>}
+      {title && <h3 id={titleId} className="mb-2 text-sm font-medium">{title}</h3>}
       <dl>
         {items.map((item) => (
           <div key={item.term} data-slot="description-row">

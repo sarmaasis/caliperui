@@ -28,9 +28,9 @@
     transform: scale(1.03);
   }
   [data-slot="blog-grid"] [data-slot="prompt-suggestion"][aria-pressed="true"] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-foreground);
+    background: var(--choice);
+    border-color: var(--choice);
+    color: var(--choice-foreground);
   }
   @media (prefers-reduced-motion: reduce) {
     [data-slot="blog-image"] {

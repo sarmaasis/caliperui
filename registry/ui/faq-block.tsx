@@ -3,6 +3,7 @@
 import { Search } from "lucide-react";
 import { useId, useState } from "react";
 import { BlockEyebrow, BlockLead, BlockRoot, BlockTitle } from "./block-concept";
+import "./shared/faq-marker.css";
 import "./faq-block.css";
 
 export type BlockFaq = { question: string; answer: string; doc?: { label: string; href: string } };
@@ -54,7 +55,7 @@ export function FaqBlock({
                 placeholder="Search answers"
                 value={query}
                 onChange={(event) => setQuery(event.currentTarget.value)}
-                className="min-w-0 flex-1 bg-transparent text-[15px] text-[var(--k-ink)] outline-none placeholder:text-[var(--k-muted)]"
+                className="min-w-0 flex-1 bg-transparent text-sm text-[var(--k-ink)] outline-none placeholder:text-[var(--k-muted)]"
               />
             </label>
           )}
@@ -84,7 +85,7 @@ export function FaqBlock({
                       <span data-slot="faq-marker" aria-hidden="true" />
                     </button>
                   </h3>
-                  <div id={panel} data-slot="faq-answer" hidden={!expanded} className="max-w-[60ch] pb-6 pr-12 text-[15px] leading-[25px] text-[var(--k-muted)]">
+                  <div id={panel} data-slot="faq-answer" hidden={!expanded} className="max-w-[60ch] pb-6 pr-12 text-sm leading-[25px] text-[var(--k-muted)]">
                     {item.answer}{" "}
                     {item.doc && <a href={item.doc.href} className="text-[var(--k-ink)] underline decoration-[var(--k-hi)] underline-offset-4">{item.doc.label}</a>}
                   </div>
@@ -93,7 +94,7 @@ export function FaqBlock({
             })}
           </ul>
           {needle && visible.length === 0 && (
-            <p role="status" className="py-6 text-[15px] text-[var(--k-muted)]">
+            <p role="status" className="py-6 text-sm text-[var(--k-muted)]">
               No answer mentions “{query.trim()}”.{" "}
               {ask && <a href={askHref(query.trim())} className="text-[var(--k-hi)] underline underline-offset-4">{ask.label}</a>}
             </p>

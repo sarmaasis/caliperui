@@ -1,0 +1,7 @@
+/* Shared by environment-switcher.tsx, model-picker.tsx, select-menu.tsx, workspace-switcher.tsx; each imports it. Edit freely. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  [data-slot="select-menu-chevron"] { transition: rotate var(--duration-normal) var(--ease-out); }
+  [aria-expanded="true"] [data-slot="select-menu-chevron"] { rotate: 180deg; }
+}

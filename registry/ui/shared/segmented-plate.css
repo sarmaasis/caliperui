@@ -21,8 +21,8 @@
     height: 100%;
     /* Concentric with the track: its radius less the 3px inset. */
     border-radius: calc(var(--radius-touch) - 3px);
-    background: var(--accent);
-    box-shadow: var(--shadow-plate);
+    background: var(--segment-plate);
+    box-shadow: var(--segment-plate-shadow);
   }
   [data-slot="segmented-plate"][data-moved="true"] {
     animation: caliper-plate-stretch 320ms var(--ease-out);

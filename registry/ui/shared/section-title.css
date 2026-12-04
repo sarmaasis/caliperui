@@ -1,0 +1,6 @@
+/* Shared by blog-grid.tsx, call-to-action.tsx, contact-section.tsx, faq-section.tsx, newsletter-signup.tsx, plan-comparison.tsx, stats-band.tsx; each imports it. Edit freely. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  [data-slot="section-title"] { margin: 0; font-size: clamp(28px, 3.2cqi, 40px); line-height: 1.08; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
+}

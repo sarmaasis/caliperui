@@ -59,7 +59,7 @@ export function Stepper({
           const selectable = Boolean(onStepSelect) && state === "complete";
           const body = (
             <>
-              <span data-slot="stepper-marker" data-state={state} className="grid size-6 shrink-0 place-items-center rounded-full border border-border text-xs font-medium">
+              <span data-slot="stepper-marker" data-state={state} className="grid size-6 shrink-0 place-items-center rounded-full border border-border bg-surface text-xs font-medium">
                 {state === "complete" ? <Check aria-hidden="true" className="size-3.5" /> : index + 1}
               </span>
               <span data-slot="stepper-copy" className="min-w-0 text-left">

@@ -1,0 +1,6 @@
+/* Shared by block-concept.tsx, site-header.tsx; each imports it. Edit freely. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  [data-theme="dark"] :is([data-slot="block"], [data-slot="site-header"]) { --k-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 28px 64px -28px rgb(0 0 0 / 70%); --k-glow: color-mix(in oklab, var(--k-accent) 22%, transparent); }
+}

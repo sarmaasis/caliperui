@@ -12,6 +12,7 @@ import {
 import { Button } from "./button";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogTitle,
@@ -88,6 +89,8 @@ export function CommandPalette({
           hasPreview ? "max-w-2xl" : "max-w-xl",
           className,
         )}
+        // The close button sits in the title row (see PaletteContent), clear of the search field.
+        showCloseButton={false}
         onCloseAutoFocus={onCloseAutoFocus}
         onEscapeKeyDown={(event) => {
           if (clearOnEscape.current?.()) event.preventDefault();
@@ -237,7 +240,14 @@ function PaletteContent({
   return (
     <>
       <div className="shrink-0 border-b border-border p-4">
-        <DialogTitle className="pr-12 text-sm leading-5">{title}</DialogTitle>
+        <div className="flex items-center justify-between gap-3">
+          <DialogTitle className="text-sm leading-5">{title}</DialogTitle>
+          <DialogClose asChild>
+            <Button variant="ghost" size="icon" className="-my-1.5 -me-1.5 size-8 rounded-control max-sm:size-11" aria-label="Close dialog">
+              <X aria-hidden="true" />
+            </Button>
+          </DialogClose>
+        </div>
         <DialogDescription className="sr-only">{description}</DialogDescription>
         <label htmlFor={`${id}-search`} className="sr-only">
           Search {noun[1]}
@@ -452,7 +462,7 @@ function PaletteContent({
         <div data-slot="command-preview" aria-live="polite" className="hidden md:flex">
           {active?.preview ? (
             <>
-              <span className="tabular-nums text-[11px] tracking-[0.06em] text-muted-foreground uppercase">{active.preview.kind}</span>
+              <span className="tabular-nums text-xs font-medium text-muted-foreground">{active.preview.kind}</span>
               <span className="text-base leading-6 font-semibold">{active.preview.title}</span>
               {active.preview.rows && (
                 <dl className="grid grid-cols-[72px_minmax(0,1fr)] gap-x-2.5 gap-y-1.5 text-[13px] leading-[18px]">

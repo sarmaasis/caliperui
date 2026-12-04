@@ -1,4 +1,4 @@
-/* Shared by blog-grid.tsx, chat-thread.tsx, link-unfurl.tsx, multi-chain-swap.tsx, sortable-table.tsx; each imports it. Edit freely. */
+/* Shared by blog-grid.tsx, careers-page.tsx, chat-thread.tsx, link-unfurl.tsx, multi-chain-swap.tsx, sortable-table.tsx, status-page.tsx; each imports it. Edit freely. */
 @layer theme, base, components, utilities;
 
 @layer components {

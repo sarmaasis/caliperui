@@ -13,4 +13,5 @@
     background: var(--danger);
     color: var(--danger-foreground);
   }
+  [data-slot="stepper-marker"] { background-color: var(--surface); }
 }

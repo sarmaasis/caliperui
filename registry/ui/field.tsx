@@ -1,7 +1,8 @@
 "use client";
 import { CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Label } from "./label";
+import { Shake } from "./shake";
 import { cn } from "./lib/cn";
 import "./shared/field-message.css";
 import "./shared/loading-indicator.css";
@@ -56,6 +57,13 @@ export function Field({
   const message = `${id}-message`;
   const hasMessage = Boolean(error || status || description || count);
   const tone = error ? "error" : status ? statusTone : "hint";
+  const [shake, setShake] = useState(0);
+  const hadError = useRef(Boolean(error));
+  useEffect(() => {
+    const on = Boolean(error);
+    if (on && !hadError.current) setShake((count) => count + 1);
+    hadError.current = on;
+  }, [error]);
   return (
     <div data-slot="field" className={cn("grid gap-1.5", className)}>
       <div className="flex items-baseline justify-between gap-3">
@@ -65,12 +73,14 @@ export function Field({
         </Label>
         {action}
       </div>
+      <Shake signal={shake}>
       {children({
         id,
         "aria-describedby": hasMessage ? message : undefined,
         "aria-invalid": error ? true : undefined,
         "aria-required": required ? true : undefined,
       })}
+      </Shake>
       <p id={message} data-slot="field-message" data-tone={tone} aria-live={error ? "assertive" : "polite"} role={error ? "alert" : undefined}>
         {tone === "error" && <CircleAlert aria-hidden="true" />}
         {tone === "success" && <CircleCheck aria-hidden="true" />}

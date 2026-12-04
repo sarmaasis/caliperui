@@ -20,7 +20,7 @@
   [data-slot="template-outline-list"] a[aria-current] { color: var(--k-ink); }
   [data-slot="template-outline-list"] a[aria-current]::before { background: var(--k-hi); }
   [data-slot="template-outline-list"] a:focus-visible { outline: 2px solid var(--k-focus, var(--k-hi)); outline-offset: 2px; border-radius: 4px; }
-  [data-slot="template-outline-number"] { flex: none; min-width: 1.6em; font-variant-numeric: tabular-nums; }
+  [data-slot="template-outline-number"] { flex: none; min-width: 1.6em; font-family: var(--font-figure); font-variant-numeric: tabular-nums; }
   [data-slot="template-outline-fold"] { border-radius: var(--k-radius); background: var(--k-surface); box-shadow: 0 0 0 1px var(--k-line); }
   [data-slot="template-outline-fold"] > summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px; font-size: 14px; font-weight: 500; cursor: pointer; list-style: none; }
   [data-slot="template-outline-fold"] > summary::-webkit-details-marker { display: none; }

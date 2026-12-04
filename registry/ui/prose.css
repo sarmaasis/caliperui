@@ -8,8 +8,8 @@
   [data-slot="prose"] > * { margin: 0; }
   [data-slot="prose"] h1 { font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
   [data-slot="prose"] h2 { margin-block-start: 12px; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
-  [data-slot="prose"] h3 { margin-block-start: 8px; font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.025em; }
-  [data-slot="prose"] h4 { font-size: 14px; line-height: 20px; font-weight: 600; }
+  [data-slot="prose"] h3 { margin-block-start: 8px; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.025em; }
+  [data-slot="prose"] h4 { font-size: 14px; line-height: 20px; font-weight: 500; }
   [data-slot="prose"] a { color: var(--foreground); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   [data-slot="prose"] a:hover { text-decoration-thickness: 2px; }
   [data-slot="prose"] ul, [data-slot="prose"] ol { display: grid; gap: 8px; padding-inline-start: 1.25em; }

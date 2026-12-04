@@ -4,23 +4,20 @@
 @layer components {
   /* Drawn left to right by a clip, not a dash: with a non-scaling stroke Chrome ignores pathLength, so a dash pattern
      would leave a wide sparkline broken into segments. */
-  [data-slot="sparkline-line"] {
-    animation: caliper-sparkline var(--duration-deliberate) var(--ease-out) both;
+  [data-slot="sparkline-line"],
+  [data-slot="sparkline-wash"] {
+    animation: caliper-sparkline var(--duration-showcase) var(--ease-showcase) both;
+  }
+  [data-slot="sparkline-end"] {
+    animation: caliper-fade-in var(--duration-fast) var(--ease-out) calc(var(--duration-showcase) * 0.6) both;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-slot="sparkline-line"] {
+    [data-slot="sparkline-line"],
+    [data-slot="sparkline-wash"],
+    [data-slot="sparkline-end"] {
       animation: none;
       stroke-dashoffset: 0;
     }
-  }
-}
-
-@keyframes caliper-sparkline {
-  from {
-    clip-path: inset(-10% 100% -10% 0);
-  }
-  to {
-    clip-path: inset(-10% 0 -10% 0);
   }
 }

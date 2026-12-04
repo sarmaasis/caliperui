@@ -2,8 +2,19 @@
 @layer theme, base, components, utilities;
 
 @layer components {
+  /* Drawers slide in from their own edge and back out to it; a fade alone left the panel see-through while it opened. */
+  [data-slot="dialog-content"][data-motion="sheet"] { --drawer-from: 100%; }
+  [data-slot="dialog-content"][data-motion="sheet"][data-side="left"] { --drawer-from: -100%; }
   [data-slot="dialog-content"][data-motion="sheet"][data-state="open"] {
-    animation: caliper-fade-in var(--duration-normal) var(--ease-out);
+    animation: caliper-drawer-in var(--duration-normal) var(--ease-settle);
+  }
+  [data-slot="dialog-content"][data-motion="sheet"][data-state="closed"] {
+    animation: caliper-drawer-out var(--duration-fast) var(--ease-in) forwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="dialog-content"][data-motion="sheet"][data-state="open"] {
+      animation: none;
+    }
   }
 
   [data-slot="dialog-content"]:not([data-motion="sheet"])[data-state="open"] {
@@ -36,4 +47,8 @@
     var(--shadow-overlay),
     0 0 40px var(--edge-glow),
     inset 0 1px 0 var(--edge-light);
+}
+@layer components {
+  @keyframes caliper-drawer-in { from { translate: var(--drawer-from) 0; } }
+  @keyframes caliper-drawer-out { to { translate: var(--drawer-from) 0; } }
 }

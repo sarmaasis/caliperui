@@ -26,7 +26,7 @@ const variants = {
 const sizes = {
   sm: "h-8 gap-1.5 rounded-full px-3 text-[13px] max-md:min-h-11 [@media(pointer:coarse)]:min-h-11",
   md: "h-[var(--control-height)] gap-2 rounded-full px-3.5 text-sm",
-  lg: "h-11 gap-2 rounded-full px-[18px] text-[15px]",
+  lg: "h-11 gap-2 rounded-full px-[18px] text-sm",
   icon: "size-[var(--control-height)] rounded-full p-0",
 };
 

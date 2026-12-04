@@ -1,7 +1,8 @@
 "use client";
 
+import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { Check, ChevronDown, Plus } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Label } from "./label";
 import { cn } from "./lib/cn";
 import "./shared/input.css";
@@ -81,18 +82,17 @@ export function Combobox({
     setOpen(false);
   }
 
-  useEffect(() => {
-    if (!open) return;
-    const onPointer = (event: PointerEvent) => {
-      if (!root.current?.contains(event.target as Node)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", onPointer);
-    return () => document.removeEventListener("pointerdown", onPointer);
-  }, [open]);
-
   return (
+    <PopoverPrimitive.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) setQuery("");
+        setOpen(next);
+      }}
+    >
     <div ref={root} className={cn("grid max-w-sm gap-1.5", className)}>
       <Label htmlFor={fieldId}>{label}</Label>
+      <PopoverPrimitive.Anchor asChild>
       <div className="relative">
         <input
           id={fieldId}
@@ -103,12 +103,15 @@ export function Combobox({
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={open && matches[active] ? `${listId}-${matches[active].value}` : undefined}
-          placeholder={placeholder}
+          // While searching, the current choice stays visible as the placeholder.
+          placeholder={open && selected ? selected.label : placeholder}
           value={open ? query : (selected?.label ?? "")}
           className="h-[var(--control-height)] w-full rounded-button pr-9 pl-3 text-base outline-none placeholder:text-muted-foreground md:text-sm"
           onFocus={() => {
             setQuery("");
             setOpen(true);
+            // The highlight starts on the current choice, where the list opens.
+            setActive(Math.max(0, options.findIndex((option) => option.value === current)));
           }}
           onChange={(event) => {
             setQuery(event.currentTarget.value);
@@ -146,8 +149,34 @@ export function Combobox({
             disabled && "opacity-45",
           )}
         />
-        {open && <div id={listId} role="listbox" data-slot="combobox-menu" data-open="true" aria-label={label}>
-          <div className="p-1">
+      </div>
+      </PopoverPrimitive.Anchor>
+      {/* In a portal, so a card or panel with hidden overflow never cuts the list off. Typing stays in the field. */}
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Content
+          id={listId}
+          role="listbox"
+          data-slot="combobox-menu"
+          aria-label={label}
+          align="start"
+          sideOffset={4}
+          collisionPadding={12}
+          className="z-50 outline-none"
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            // Open at the current choice; scrolling the list itself never moves the page.
+            const menu = (event.currentTarget as HTMLElement | null)?.firstElementChild as HTMLElement | null;
+            requestAnimationFrame(() => {
+              const chosen = menu?.querySelector<HTMLElement>('[aria-selected="true"]');
+              if (menu && chosen) menu.scrollTop = chosen.offsetTop - (menu.clientHeight - chosen.offsetHeight) / 2;
+            });
+          }}
+          onCloseAutoFocus={(event) => event.preventDefault()}
+          onInteractOutside={(event) => {
+            if (root.current?.contains(event.target as Node)) event.preventDefault();
+          }}
+        >
+          <div className="relative p-1.5">
             {matches.length === 0 ? (
               <div role="status" className="grid gap-1 px-2 py-3">
                 <p className="text-sm font-medium">No matches for “{query.trim()}”</p>
@@ -178,28 +207,27 @@ export function Combobox({
                   aria-selected={option.value === current}
                   aria-disabled={option.disabled || undefined}
                   data-highlighted={index === active || undefined}
-                  className="flex h-[var(--control-height)] w-full items-center justify-between rounded-surface px-2 text-left text-sm font-medium outline-none data-[highlighted]:bg-muted aria-disabled:opacity-45 aria-selected:font-semibold"
+                  className="flex h-[var(--control-height)] w-full items-center justify-between gap-2 rounded-[10px] px-2.5 text-left text-sm font-medium outline-none data-[highlighted]:bg-muted aria-disabled:opacity-45 aria-selected:font-semibold"
                   onMouseDown={(event) => event.preventDefault()}
                   onMouseEnter={() => setActive(index)}
                   onClick={() => {
                     if (!option.disabled) choose(option.value);
                   }}
                 >
-                  <span className="flex min-w-0 items-center gap-2">
-                    <Check aria-hidden="true" className={cn("size-3.5 shrink-0", option.value !== current && "opacity-0")} />
-                    <span className="truncate">{highlight(option.label)}</span>
-                  </span>
+                  <span className="min-w-0 flex-1 truncate">{highlight(option.label)}</span>
                   {option.group && <span className="text-xs font-normal text-muted-foreground">{option.group}</span>}
+                  <Check aria-hidden="true" className={cn("size-4 shrink-0", option.value !== current && "opacity-0")} />
                 </button>
               ))
             )}
           </div>
-        </div>}
-        {name ? <input type="hidden" name={name} value={current} /> : null}
-        <span className="sr-only" aria-live="polite">
-          {open && needle ? `${matches.length} ${matches.length === 1 ? "result" : "results"}` : ""}
-        </span>
-      </div>
+        </PopoverPrimitive.Content>
+      </PopoverPrimitive.Portal>
+      {name ? <input type="hidden" name={name} value={current} /> : null}
+      <span className="sr-only" aria-live="polite">
+        {open && needle ? `${matches.length} ${matches.length === 1 ? "result" : "results"}` : ""}
+      </span>
     </div>
+    </PopoverPrimitive.Root>
   );
 }

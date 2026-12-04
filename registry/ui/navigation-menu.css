@@ -33,10 +33,10 @@
   [data-slot="navigation-content"][data-motion="from-end"] { animation: caliper-nav-panel-from-end var(--duration-deliberate) var(--ease-out); }
   [data-slot="navigation-content"][data-motion="to-start"] { animation: caliper-nav-panel-to-start var(--duration-fast) var(--ease-in) forwards; }
   [data-slot="navigation-content"][data-motion="to-end"] { animation: caliper-nav-panel-to-end var(--duration-fast) var(--ease-in) forwards; }
-  [data-slot="navigation-panel"] { display: grid; gap: 4px 12px; width: min(calc(var(--nav-columns) * 260px), calc(100vw - 3rem)); grid-template-columns: repeat(var(--nav-columns), minmax(0, 1fr)); }
-  [data-slot="navigation-panel"][data-featured] { width: min(calc(var(--nav-columns) * 260px + 240px), calc(100vw - 3rem)); grid-template-columns: repeat(var(--nav-columns), minmax(0, 1fr)) 228px; }
+  [data-slot="navigation-panel"] { display: grid; gap: 4px 12px; width: min(calc(var(--nav-columns) * 260px), var(--nav-room, calc(100vw - 3rem))); grid-template-columns: repeat(var(--nav-columns), minmax(0, 1fr)); }
+  [data-slot="navigation-panel"][data-featured] { width: min(calc(var(--nav-columns) * 260px + 240px), var(--nav-room, calc(100vw - 3rem))); grid-template-columns: repeat(var(--nav-columns), minmax(0, 1fr)) 228px; }
   @media (max-width: 720px) { [data-slot="navigation-panel"], [data-slot="navigation-panel"][data-featured] { grid-template-columns: minmax(0, 1fr); width: calc(100vw - 3rem); } }
-  [data-slot="navigation-panel-title"] { margin: 6px 10px 4px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-foreground); }
+  [data-slot="navigation-panel-title"] { margin: 6px 10px 4px; font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
   [data-slot="navigation-panel"] ul { list-style: none; margin: 0; padding: 0; }
   [data-slot="navigation-card"] {
     display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border-radius: var(--radius-control); text-decoration: none; outline: none;

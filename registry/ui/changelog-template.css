@@ -9,7 +9,7 @@
     transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
   }
   [data-slot="changelog-filter"]:hover { color: var(--k-ink); }
-  [data-slot="changelog-filter"][aria-pressed="true"] { background: var(--k-ink); color: var(--k-bg); box-shadow: none; }
+  [data-slot="changelog-filter"][aria-pressed="true"] { background: var(--k-accent); color: var(--k-accent-ink); box-shadow: none; }
   [data-slot="changelog-filter"]:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
   [data-slot="changelog-entry"] { display: grid; gap: 16px; padding-block: clamp(36px, 5cqi, 56px); border-bottom: 1px solid var(--k-line); scroll-margin-top: 80px; }
   [data-slot="changelog-meta"] { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }

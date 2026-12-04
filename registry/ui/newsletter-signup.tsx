@@ -5,8 +5,12 @@ import { Button } from "./button";
 import { isEmail } from "./field";
 import { Input } from "./input";
 import { cn } from "./lib/cn";
+import "./shared/section-title.css";
 
-/** One field and one button. It says what you will get, checks the address, and confirms. */
+/**
+ * One field and one button. It says what you will get, checks the address, and confirms. On wide containers the promise
+ * sits left and the field right; on narrow ones they stack.
+ */
 export function NewsletterSignup({
   title = "Get the changelog",
   description = "One short email when we ship something. Unsubscribe in one click.",
@@ -67,15 +71,16 @@ export function NewsletterSignup({
   };
 
   return (
-    <section data-slot="newsletter" aria-labelledby={`${id}-title`} className={cn("mx-auto grid w-full max-w-xl gap-4 px-4 py-10 text-center sm:px-6", className)}>
+    <section data-slot="newsletter" aria-labelledby={`${id}-title`} className={cn("@container mx-auto w-full max-w-4xl px-4 py-10 sm:px-6", className)}>
+      <div className="grid gap-5 @2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] @2xl:items-start @2xl:gap-10">
       <div className="grid gap-1.5">
-        <h2 id={`${id}-title`} className="text-xl font-semibold tracking-tight">
+        <h2 id={`${id}-title`} data-slot="section-title">
           {title}
         </h2>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <p className="max-w-[40ch] text-sm leading-6 text-muted-foreground">{description}</p>
       </div>
       {done ? (
-        <div ref={status} tabIndex={-1} role="status" className="mx-auto flex items-center gap-2 text-sm outline-none">
+        <div ref={status} tabIndex={-1} role="status" className="flex items-center gap-2 self-center text-sm outline-none">
           <CheckCircle2 aria-hidden="true" className="size-5 text-success" />
           {successText}
         </div>
@@ -116,9 +121,10 @@ export function NewsletterSignup({
           <p id={`${id}-error`} role={shown ? "alert" : undefined} className={cn("text-xs leading-[18px] text-danger", !shown && "hidden")}>
             {shown}
           </p>
-          {note && <p className="text-center text-xs text-muted-foreground">{note}</p>}
+          {note && <p className="text-xs text-muted-foreground">{note}</p>}
         </form>
       )}
+      </div>
     </section>
   );
 }

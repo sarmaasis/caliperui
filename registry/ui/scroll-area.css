@@ -8,41 +8,33 @@
   [data-slot="scroll-viewport"]::-webkit-scrollbar {
     display: none;
   }
-  [data-slot="scroll-fade"] {
-    position: absolute;
-    right: 0.75rem;
-    left: 0;
-    height: 1.25rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--duration-fast) var(--ease-out);
+  [data-slot="scroll-area"] {
+    transition: --scroll-fade-top var(--duration-fast) var(--ease-out), --scroll-fade-bottom var(--duration-fast) var(--ease-out);
   }
-  [data-slot="scroll-fade"][data-edge="top"] {
-    top: 0;
-    background: linear-gradient(var(--background), transparent);
+  [data-slot="scroll-area"][data-overflow-top] { --scroll-fade-top: 24px; }
+  [data-slot="scroll-area"][data-overflow-bottom] { --scroll-fade-bottom: 24px; }
+  [data-slot="scroll-viewport"] {
+    -webkit-mask-image: linear-gradient(transparent, #000 var(--scroll-fade-top), #000 calc(100% - var(--scroll-fade-bottom)), transparent);
+    mask-image: linear-gradient(transparent, #000 var(--scroll-fade-top), #000 calc(100% - var(--scroll-fade-bottom)), transparent);
   }
-  [data-slot="scroll-fade"][data-edge="bottom"] {
-    bottom: 0;
-    background: linear-gradient(transparent, var(--background));
-  }
-  [data-slot="scroll-area"][data-overflow-top] [data-slot="scroll-fade"][data-edge="top"],
-  [data-slot="scroll-area"][data-overflow-bottom] [data-slot="scroll-fade"][data-edge="bottom"] {
-    opacity: 1;
-  }
+  [data-slot="scroll-fade"] { display: none; }
+  /* The thumb shows faintly whenever there is more to scroll, firms up while hovering or scrolling, and widens on hover. */
   [data-slot="scroll-thumb"] {
     position: absolute;
-    top: 0;
-    right: 2px;
+    top: 4px;
+    right: 3px;
     width: 4px;
     border-radius: 999px;
     background: var(--muted-foreground);
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--duration-fast) var(--ease-out);
+    transition: opacity var(--duration-fast) var(--ease-out), width var(--duration-fast) var(--ease-out);
   }
+  [data-slot="scroll-area"][data-overflow] [data-slot="scroll-thumb"] { opacity: 0.25; }
   [data-slot="scroll-area"][data-overflow]:hover [data-slot="scroll-thumb"],
   [data-slot="scroll-area"][data-scrolling="true"] [data-slot="scroll-thumb"] {
-    opacity: 0.75;
+    opacity: 0.6;
+    width: 6px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -50,4 +42,8 @@
       transition-duration: 400ms;
     }
   }
+  [data-slot="scroll-area"] { background-color: var(--surface); }
+  /* Content fades out at an edge that has more beyond it. A mask, not a painted gradient, so it works on any surface. */
+  @property --scroll-fade-top { syntax: "<length>"; inherits: true; initial-value: 0px; }
+  @property --scroll-fade-bottom { syntax: "<length>"; inherits: true; initial-value: 0px; }
 }

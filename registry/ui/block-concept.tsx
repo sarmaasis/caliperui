@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import type { ComponentProps, ElementType, ReactNode } from "react";
 import { cn } from "./lib/cn";
 import { StageScope } from "./stage-scope";
+import "./shared/block.css";
 import "./block-concept.css";
 
 /**

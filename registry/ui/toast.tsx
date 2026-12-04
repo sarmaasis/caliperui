@@ -138,24 +138,24 @@ export function Toast({
       <div
         ref={setContent}
         data-slot="toast-content"
-        className="grid min-w-0 grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-3"
+        className="grid min-w-0 grid-cols-[1.75rem_minmax(0,1fr)_auto] items-start gap-2.5"
       >
         <FeedbackIcon variant={variant} loading={loading} />
-        <div data-slot="feedback-copy" className="min-w-0 pt-1">
-          <Primitive.Title id={titleId} data-slot="feedback-title" className="font-semibold leading-5">
+        <div data-slot="feedback-copy" className="min-w-0 pt-0.5">
+          <Primitive.Title id={titleId} data-slot="feedback-title" className="text-[13px] font-semibold leading-5">
             <span key={messageKey} data-slot="feedback-message">{title}</span>
           </Primitive.Title>
           {children != null && (
             <Primitive.Description
               id={descriptionId}
               data-slot="feedback-description"
-              className="mt-1 text-sm leading-5 text-muted-foreground"
+              className="mt-0.5 text-[13px] leading-5 text-muted-foreground"
             >
               <span key={messageKey} data-slot="feedback-message">{children}</span>
             </Primitive.Description>
           )}
           {action && (
-            <div data-slot="feedback-action" className="mt-3">
+            <div data-slot="feedback-action" className="mt-2.5">
               <Primitive.Action asChild altText={action.altText}>
                 <Button
                   variant="secondary"
@@ -174,7 +174,7 @@ export function Toast({
           <Button
             variant="ghost"
             size="icon"
-            className="-mt-1 -mr-1"
+            className="-mt-1 -me-1.5 size-7 rounded-control max-sm:size-11"
             aria-label="Dismiss notification"
           >
             <X aria-hidden="true" />
@@ -187,19 +187,25 @@ export function Toast({
   );
 }
 
+export type ToastPosition = "top-left" | "top-center" | "top-right" | "bottom-left" | "bottom-center" | "bottom-right";
+
+/**
+ * Where toasts appear: a corner, or centred at the top or bottom edge. They stack from that edge and enter from it.
+ * Match ToastProvider's `swipeDirection` to the side (right, left, or up/down for the centre) so a swipe dismisses
+ * them off the edge they came from.
+ */
 export function ToastStack({
   className,
   label = "Notifications ({hotkey})",
+  position = "bottom-right",
   ...props
-}: ComponentProps<typeof Primitive.Viewport>) {
+}: ComponentProps<typeof Primitive.Viewport> & { position?: ToastPosition }) {
   return (
     <Primitive.Viewport
       data-slot="toast-stack"
+      data-position={position}
       label={label}
-      className={cn(
-        "fixed right-0 bottom-0 z-[60] m-0 flex max-h-[100dvh] w-full max-w-[26rem] list-none flex-col-reverse overflow-y-auto p-4 outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-        className,
-      )}
+      className={cn("outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", className)}
       {...props}
     />
   );

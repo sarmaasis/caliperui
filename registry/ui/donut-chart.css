@@ -27,13 +27,25 @@
       transform var(--duration-normal) var(--ease-out),
       opacity var(--duration-fast) var(--ease-out);
   }
+  /* One sweep round the ring: each slice starts where the one before it ends, at the same speed, so the ring reads
+     as a single stroke being drawn rather than every slice growing at once. */
   [data-slot="donut-chart"][data-visible="true"] [data-slot="donut-segment"] {
-    animation: caliper-ring-fill var(--duration-showcase) var(--ease-showcase);
+    --sweep: calc(var(--duration-showcase) * 1.5 / 100);
+    animation: caliper-donut-sweep calc(var(--sweep) * var(--share)) linear calc(var(--sweep) * var(--from)) backwards;
   }
   @media (prefers-reduced-motion: reduce) {
     [data-slot="donut-segment"] {
       transition: none;
       animation: none !important;
+    }
+  }
+  @keyframes caliper-donut-sweep {
+    from {
+      stroke-dasharray: 0 100;
+      stroke-opacity: 0;
+    }
+    1% {
+      stroke-opacity: 1;
     }
   }
 }

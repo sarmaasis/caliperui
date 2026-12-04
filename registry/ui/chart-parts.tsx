@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef, type ReactNode, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode, type KeyboardEvent, type Ref } from "react";
 import { line, curveMonotoneX } from "d3-shape";
+import { AnimatedCounter } from "./animated-counter";
 import "./shared/chip-option.css";
 import "./chart-parts.css";
 export type ChartSeries = { id: string; label: string; color?: string };
@@ -20,6 +21,12 @@ export type ChartPart = {
 export const chartColor = (index: number) => `var(--chart-${(index % 6) + 1})`;
 export const numberText = (value: number) =>
   new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value);
+/** A round step (1, 2, 2.5 or 5 times a power of ten) that cuts `span` into about `parts` gridlines. */
+export function niceStep(span: number, parts = 4) {
+  const raw = span / parts;
+  const mag = 10 ** Math.floor(Math.log10(raw || 1));
+  return ([1, 2, 2.5, 5, 10].find((s) => s * mag >= raw) ?? 10) * mag;
+}
 export function useChartReveal() {
   const root = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -242,15 +249,126 @@ export function pathFor(
       .curve(curveMonotoneX)(samples) ?? ""
   );
 }
-export function ChartReadout({ children }: { children: ReactNode }) {
+
+export type ChartTipRow = { id?: string; label: ReactNode; value: ReactNode; color?: string; total?: boolean };
+
+/**
+ * The hover card that reads a point where it is, on the chart, so nothing under the plot changes height. Place it inside
+ * a `relative` box the size of the plot; `x` and `y` are where the reading is, as fractions of that box. It sits to
+ * the right of the point and flips left past 60% of the width; with `y` it sits above the point, or below it near the top.
+ * It is hidden from assistive tech: keep a polite status line that says the same reading.
+ */
+export function ChartTip({ x, y, title, rows = [], note, ref }: { x: number; y?: number; title: ReactNode; rows?: readonly ChartTipRow[]; note?: ReactNode; ref?: Ref<HTMLDivElement> }) {
+  const flip = x > 0.6;
+  const below = y !== undefined && y < 0.4;
   return (
     <div
-      data-slot="chart-readout"
+      ref={ref}
       aria-hidden="true"
-      // A ruled line under the plot, not a box: the chart already sits on a surface.
-      className="mt-4 min-h-11 border-t border-border pt-3 text-xs leading-5 tabular-nums"
+      data-slot="chart-tip"
+      data-flip={flip || undefined}
+      data-placed={y === undefined ? undefined : below ? "below" : "above"}
+      style={{ left: `${Math.max(0, Math.min(1, x)) * 100}%`, ...(y === undefined ? {} : { top: `${Math.max(0, Math.min(1, y)) * 100}%` }) }}
     >
-      {children}
+      <span data-slot="chart-tip-label">{title}</span>
+      {rows.map((row, index) => (
+        <span key={row.id ?? index} data-slot="chart-tip-row" data-total={row.total || undefined}>
+          {row.color && <i style={{ background: row.color }} />}
+          <span>{row.label}</span>
+          <strong>{row.value}</strong>
+        </span>
+      ))}
+      {note && <span data-slot="chart-tip-event">{note}</span>}
     </div>
+  );
+}
+
+/**
+ * One vertical wash per colour, strongest at the top and fading out, for areas and bars drawn as a line over a tint.
+ * `opaque` mixes the colour into the background instead of fading it, for shapes that must hide what is behind them.
+ */
+export function ChartWashes({ id, colors, from = 0.3, to = 0.03, opaque = false }: { id: string; colors: readonly string[]; from?: number; to?: number; opaque?: boolean }) {
+  const stop = (color: string, amount: number) =>
+    opaque ? { stopColor: `color-mix(in srgb, ${color} ${Math.round(amount * 100)}%, var(--background))` } : { stopColor: color, stopOpacity: amount };
+  return (
+    <defs>
+      {colors.map((color, index) => (
+        <linearGradient key={index} id={`${id}-wash-${index}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" {...stop(color, from)} />
+          <stop offset="1" {...stop(color, to)} />
+        </linearGradient>
+      ))}
+    </defs>
+  );
+}
+export const washFill = (id: string, index: number) => `url(#${id}-wash-${index})`;
+
+/**
+ * The hover card for charts drawn as HTML cells (grids, calendars, tiles): it finds the cell matching `selector` inside
+ * its positioned parent and sits at that cell, measured after layout, so the chart passes no coordinates.
+ */
+export function ChartTipFor({ selector, ...props }: { selector: string; title: ReactNode; rows?: readonly ChartTipRow[]; note?: ReactNode }) {
+  const tip = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const node = tip.current;
+    const box = node?.offsetParent as HTMLElement | null;
+    const cell = box?.querySelector(selector);
+    if (!node || !box || !cell) return;
+    const outer = box.getBoundingClientRect(),
+      inner = cell.getBoundingClientRect();
+    // A large tile is read at its middle; a small cell from its edge, so the card never hides it.
+    const large = inner.height > outer.height * 0.25;
+    const x = (inner.left + inner.width / 2 - outer.left) / outer.width,
+      y = (large ? inner.top + inner.height / 2 - outer.top : inner.top - outer.top) / outer.height;
+    node.style.left = `${x * 100}%`;
+    node.style.top = `${(y < 0.4 && !large ? (inner.bottom - outer.top) / outer.height : y) * 100}%`;
+    node.dataset.flip = x > 0.6 ? "true" : "";
+    if (x <= 0.6) delete node.dataset.flip;
+    node.dataset.placed = y < 0.4 ? "below" : "above";
+  });
+  return <ChartTip ref={tip} x={0} y={0.5} {...props} />;
+}
+
+/** The analytics headline: a rolling figure, a change pill against the earlier value, and a short comparison. */
+export function AnFigure({
+  value,
+  previous,
+  prefix = "",
+  suffix = "",
+  decimals = 0,
+  goodWhen = "up",
+  vs,
+  sub,
+}: {
+  value: number;
+  previous?: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  goodWhen?: "up" | "down";
+  /** Shown after the pill, e.g. "+$20,400 vs September". */
+  vs?: ReactNode;
+  /** One muted line under the figure, e.g. "Ending MRR". */
+  sub?: ReactNode;
+}) {
+  const change = previous ? ((value - previous) / Math.abs(previous)) * 100 : null;
+  const up = value >= (previous ?? value);
+  return (
+    <>
+      <div data-slot="an-figure">
+        <AnimatedCounter value={value} prefix={prefix} suffix={suffix} decimals={decimals} animateOnView />
+        {change !== null && (
+          <span data-slot="an-delta" data-tone={up === (goodWhen === "up") ? "good" : "bad"}>
+            <svg viewBox="0 0 10 10" aria-hidden="true">
+              <path d={up ? "M3 7 7 3M4 3h3v3" : "M3 3l4 4M4 7h3V4"} />
+            </svg>
+            <span className="sr-only">{up ? "up" : "down"} </span>
+            {Math.abs(change).toFixed(1)}%
+          </span>
+        )}
+        {vs && <span data-slot="an-vs">{vs}</span>}
+      </div>
+      {sub && <p data-slot="an-sub">{sub}</p>}
+    </>
   );
 }

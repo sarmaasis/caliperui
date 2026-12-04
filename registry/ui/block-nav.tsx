@@ -119,7 +119,7 @@ export function BlockNav({
           }}
         >
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} aria-current={item.current ? "page" : undefined} onClick={() => setMenu(false)} className="flex h-12 items-center border-b border-[var(--k-line)] text-[17px]">
+            <Link key={item.href} href={item.href} aria-current={item.current ? "page" : undefined} onClick={() => setMenu(false)} className="flex h-12 items-center border-b border-[var(--k-line)] text-base">
               {item.label}
             </Link>
           ))}

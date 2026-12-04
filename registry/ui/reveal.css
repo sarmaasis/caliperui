@@ -1,0 +1,36 @@
+/* reveal.tsx's styles; it imports this file. Edit freely. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  /* Reveal: every effect cuts the content itself. A wipe and an iris are clip paths; blinds are a striped mask whose
+     stripes widen together. The content settles from a touch larger behind the edge. */
+  [data-slot="rv-inner"] {
+    height: 100%;
+    clip-path: inset(0);
+    transition: clip-path 0.9s var(--ease-showcase) var(--rv-delay), scale 1.2s var(--ease-showcase) var(--rv-delay), --rv-t 0.9s var(--ease-showcase) var(--rv-delay);
+  }
+  [data-slot="reveal"][data-state="hidden"] > [data-slot="rv-inner"] { scale: 1.04; transition: none; }
+  [data-slot="reveal"][data-effect="wipe"][data-state="hidden"][data-from="bottom"] > [data-slot="rv-inner"] { clip-path: inset(100% 0 0 0); }
+  [data-slot="reveal"][data-effect="wipe"][data-state="hidden"][data-from="top"] > [data-slot="rv-inner"] { clip-path: inset(0 0 100% 0); }
+  [data-slot="reveal"][data-effect="wipe"][data-state="hidden"][data-from="left"] > [data-slot="rv-inner"] { clip-path: inset(0 100% 0 0); }
+  [data-slot="reveal"][data-effect="wipe"][data-state="hidden"][data-from="right"] > [data-slot="rv-inner"] { clip-path: inset(0 0 0 100%); }
+  [data-slot="reveal"][data-effect="iris"] > [data-slot="rv-inner"] { clip-path: circle(75% at 50% 50%); }
+  [data-slot="reveal"][data-effect="iris"][data-state="hidden"] > [data-slot="rv-inner"] { clip-path: circle(0% at 50% 50%); }
+  /* The stripe runs 1px past its share so the joins never show once open. */
+  [data-slot="reveal"][data-effect="blinds"] > [data-slot="rv-inner"] {
+    --rv-dir: to right;
+    -webkit-mask-image: repeating-linear-gradient(var(--rv-dir), #000 0 calc(100% / var(--rv-n) * var(--rv-t) + 1px), transparent 0 calc(100% / var(--rv-n)));
+    mask-image: repeating-linear-gradient(var(--rv-dir), #000 0 calc(100% / var(--rv-n) * var(--rv-t) + 1px), transparent 0 calc(100% / var(--rv-n)));
+  }
+  [data-slot="reveal"][data-effect="blinds"][data-from="right"] > [data-slot="rv-inner"] { --rv-dir: to left; }
+  [data-slot="reveal"][data-effect="blinds"][data-from="top"] > [data-slot="rv-inner"] { --rv-dir: to bottom; }
+  [data-slot="reveal"][data-effect="blinds"][data-from="bottom"] > [data-slot="rv-inner"] { --rv-dir: to top; }
+  [data-slot="reveal"][data-effect="blinds"][data-state="hidden"] > [data-slot="rv-inner"] { --rv-t: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* Beats every hidden state: under reduced motion the content is simply there. */
+    [data-slot="reveal"] > [data-slot="rv-inner"] { clip-path: none !important; scale: 1 !important; transition: none; --rv-t: 1 !important; }
+  }
+}
+
+@property --rv-t { syntax: "<number>"; inherits: false; initial-value: 1; }

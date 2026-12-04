@@ -263,7 +263,7 @@ export function CalendarApp({
           <Button size="sm" variant="ghost" aria-label={`Previous ${view === "month" || view === "agenda" ? "month" : view === "day" ? "day" : "days"}`} onClick={() => go(-1)}><ChevronLeft aria-hidden="true" /></Button>
           <Button size="sm" variant="ghost" aria-label={`Next ${view === "month" || view === "agenda" ? "month" : view === "day" ? "day" : "days"}`} onClick={() => go(1)}><ChevronRight aria-hidden="true" /></Button>
         </div>
-        <h2 id={`${id}-title`} className="min-w-0 flex-1 truncate text-base font-semibold" aria-live="polite">{title}</h2>
+        <h2 id={`${id}-title`} className="min-w-0 flex-1 truncate text-sm font-medium" aria-live="polite">{title}</h2>
         <div className="flex flex-wrap items-center gap-2">
           <SegmentedControl label="View" value={view} onValueChange={(value) => setView(value as CalendarView)} options={[{ value: "day", label: "Day" }, { value: "week", label: narrow ? "3 days" : "Week" }, { value: "month", label: "Month" }, { value: "agenda", label: "Agenda" }]} />
           <Popover>
@@ -478,7 +478,7 @@ function Agenda({ from, events, calendars, onOpen }: { from: Date; events: reado
   const start = new Date(from.getFullYear(), from.getMonth(), 1);
   const days = Array.from({ length: new Date(from.getFullYear(), from.getMonth() + 1, 0).getDate() }, (_, n) => plusDays(start, n));
   const withEvents = days.map((date) => ({ date, list: events.filter((event) => event.start.startsWith(dayKey(date))).sort((a, b) => a.start.localeCompare(b.start)) })).filter((day) => day.list.length);
-  if (!withEvents.length) return <p className="rounded-control px-4 py-10 text-center text-sm text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)]">Nothing planned this month.</p>;
+  if (!withEvents.length) return <p className="rounded-control px-4 py-10 text-center text-sm text-muted-foreground shadow-[inset_0_0_0_1px_var(--border)] bg-surface">Nothing planned this month.</p>;
   return (
     <ol data-slot="cal-agenda">
       {withEvents.map(({ date, list }) => (

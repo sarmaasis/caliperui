@@ -9,7 +9,7 @@
     z-index: -1;
     pointer-events: none;
     border-radius: var(--radius-surface);
-    background: var(--accent);
+    background: var(--choice);
     box-shadow: var(--shadow-control);
     transition:
       transform var(--duration-normal) var(--ease-settle),
@@ -23,7 +23,7 @@
     height: 2px !important;
     border: 0;
     border-radius: 2px;
-    background: var(--accent);
+    background: var(--choice);
     box-shadow: none;
     transition:
       transform 320ms var(--ease-settle),
@@ -41,7 +41,7 @@
   [data-slot="tabs-count"] {
     padding: 0 5px;
     border-radius: 4px;
-    font-variant-numeric: tabular-nums;
+    font-family: var(--font-figure); font-variant-numeric: tabular-nums;
     font-size: 12px;
     line-height: 16px;
     color: var(--muted-foreground);
@@ -51,6 +51,42 @@
     color: var(--foreground);
     background: var(--muted);
   }
+  [data-slot="tabs-list"][data-variant="plate"] [data-state="active"] > [data-slot="tabs-count"] {
+    color: var(--choice-foreground);
+    background: color-mix(in oklab, var(--choice-foreground) 14%, transparent);
+  }
+  /* Fades run from the reading start, so they flip for right-to-left. */
+  [data-slot="tabs-frame"] { --tabs-fade: 90deg; }
+  [data-slot="tabs-frame"]:dir(rtl) { --tabs-fade: -90deg; }
+  [data-slot="tabs-frame"][data-start="false"] [data-slot="tabs-list"] {
+    mask-image: linear-gradient(var(--tabs-fade), transparent, #000 2.25rem);
+  }
+  [data-slot="tabs-frame"][data-end="false"] [data-slot="tabs-list"] {
+    mask-image: linear-gradient(var(--tabs-fade), #000 calc(100% - 2.25rem), transparent);
+  }
+  [data-slot="tabs-frame"][data-start="false"][data-end="false"] [data-slot="tabs-list"] {
+    mask-image: linear-gradient(var(--tabs-fade), transparent, #000 2.25rem, #000 calc(100% - 2.25rem), transparent);
+  }
+  [data-slot="tabs-scroll"] {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    color: var(--foreground);
+    background: var(--background);
+    box-shadow: var(--shadow-control);
+    transform: translateY(-50%);
+  }
+  [data-slot="tabs-scroll"][data-side="start"] { inset-inline-start: 4px; }
+  [data-slot="tabs-scroll"][data-side="end"] { inset-inline-end: 4px; }
+  [data-slot="tabs-scroll"] svg { width: 16px; height: 16px; }
+  [data-slot="tabs-scroll"]:dir(rtl) svg { scale: -1 1; }
+  [data-slot="tabs-scroll"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 
   [data-slot="tabs-trigger"] {
     transition:

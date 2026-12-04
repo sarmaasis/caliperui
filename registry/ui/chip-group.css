@@ -1,0 +1,6 @@
+/* chip-group.tsx's styles; it imports this file. Edit freely. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  [data-slot="chip-option"] { background-color: var(--surface); }
+}

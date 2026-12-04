@@ -18,8 +18,33 @@
     min-width: 0;
     border-radius: inherit;
     border: 1px solid var(--border);
-    padding: 1rem;
+    padding: 0.75rem 0.875rem;
   }
+  [data-slot="toast"] [data-slot="feedback-icon"] { width: 1.75rem; height: 1.75rem; }
+  /* The stack: compact, at the chosen edge, newest nearest that edge, entering from it. */
+  [data-slot="toast-stack"] {
+    --toast-enter: var(--motion-enter-distance);
+    position: fixed;
+    z-index: 60;
+    display: flex;
+    flex-direction: column-reverse;
+    /* The stack scrolls, which clips: its padding is the room the toasts' shadow needs, or the shadow is cut
+       into a hard grey box. The toast itself stays 22.5rem wide, 1rem from the edges. */
+    width: min(24.5rem, 100vw);
+    margin: 0;
+    padding: 1rem;
+    list-style: none;
+    /* Never clips: a scrolling stack cut the toasts' shadow into a hard grey box. */
+    overflow: visible;
+  }
+  [data-slot="toast-stack"][data-position^="bottom"] { bottom: 0; }
+  [data-slot="toast-stack"][data-position^="top"] { top: 0; flex-direction: column; --toast-enter: calc(var(--motion-enter-distance) * -1); }
+  [data-slot="toast-stack"][data-position$="left"] { left: 0; }
+  [data-slot="toast-stack"][data-position$="right"] { right: 0; }
+  [data-slot="toast-stack"][data-position$="center"] { left: 50%; translate: -50% 0; }
+  [data-slot="toast-stack"] [data-slot="toast"][data-state="open"] { animation-name: caliper-toast-enter; }
+  /* A small card gets a small shadow: the frosted overlay's 40px one read as a grey halo around a toast. */
+  [data-slot="toast-stack"] [data-slot="toast"] { box-shadow: 0 6px 16px -6px rgb(20 20 28 / 14%), 0 0 0 1px var(--edge-glow), inset 0 1px 0 var(--edge-light); }
   [data-slot="toast"][data-layout="instant"] {
     transition: none;
   }
@@ -111,6 +136,9 @@
     var(--shadow-overlay),
     0 0 40px var(--edge-glow),
     inset 0 1px 0 var(--edge-light);
+}
+@layer components {
+  @keyframes caliper-toast-enter { from { opacity: 0; transform: translateY(var(--toast-enter)) scale(0.98); } }
 }
 
 @keyframes caliper-toast-swipe-out {

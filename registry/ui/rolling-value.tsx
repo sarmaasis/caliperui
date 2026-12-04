@@ -24,7 +24,7 @@ export function RollingValue({
             <span
               data-slot="number-digit"
               data-direction={changed ? direction : "none"}
-              className="block"
+              className="block leading-[1.2]"
             >
               {glyph === " " ? "\u00A0" : glyph}
             </span>

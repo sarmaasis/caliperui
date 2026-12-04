@@ -135,11 +135,11 @@ export function BlogPostTemplate({
               <aside data-slot="article-author" aria-label="About the author">
                 <Avatar name={post.author.name} alt="" className="size-14 text-base" />
                 <div className="grid gap-1">
-                  <p className="m-0 text-[15px] font-medium">
+                  <p className="m-0 text-sm font-medium">
                     {post.author.href ? <a href={post.author.href} className="underline-offset-4 hover:underline">{post.author.name}</a> : post.author.name}
                   </p>
                   <p className="m-0 text-[13px] text-[var(--k-muted)]">{post.author.role}</p>
-                  {post.author.bio && <p className="m-0 mt-2 max-w-[56ch] text-[15px] leading-relaxed text-[var(--k-muted)]">{post.author.bio}</p>}
+                  {post.author.bio && <p className="m-0 mt-2 max-w-[56ch] text-sm leading-relaxed text-[var(--k-muted)]">{post.author.bio}</p>}
                 </div>
               </aside>
               {next && (
@@ -160,14 +160,14 @@ export function BlogPostTemplate({
               <li key={item.href}>
                 <a href={item.href}>
                   {(item.category || item.date) && (
-                    <span className="text-[12px] uppercase tracking-[0.08em] text-[var(--k-muted)]">
+                    <span className="text-[12px] text-[var(--k-muted)]">
                       {item.category}
                       {item.category && item.date && " · "}
                       {item.date && <time dateTime={item.date}>{formatDate(item.date)}</time>}
                     </span>
                   )}
                   <span data-slot="article-related-title">{item.title}</span>
-                  {item.excerpt && <span className="text-[15px] leading-relaxed text-[var(--k-muted)]">{item.excerpt}</span>}
+                  {item.excerpt && <span className="text-sm leading-relaxed text-[var(--k-muted)]">{item.excerpt}</span>}
                 </a>
               </li>
             ))}

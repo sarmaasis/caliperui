@@ -5,20 +5,22 @@
   /* A site header used outside a block still needs the block tokens. */
   [data-slot="block"] {
     --k-display-font: var(--font-display-block, var(--font-sans, system-ui, sans-serif));
-    --k-display-weight: 700;
+    --k-display-weight: 500;
     --k-display-case: none;
-    --k-display-track: -0.03em;
+    --k-display-track: -0.02em;
     --k-display-stretch: normal;
     --k-display-lh: 1.04;
-    /* Monochrome, from the system tokens, so blocks follow the page theme. */
-    --k-bg: var(--background, #fff); --k-surface: var(--elevated, #fff); --k-sunken: var(--surface, #f7f7f8); --k-ink: var(--foreground, #18181b); --k-muted: var(--muted-foreground, #5d5d66); --k-line: var(--border, #e4e4e8);
+    /* From the system tokens, so blocks follow the page theme; --k-accent (the primary action and selection) follows the accent. */
+    --k-bg: var(--surface, #fff); --k-surface: var(--elevated, #fff); --k-sunken: var(--background, #f4f4f5); --k-ink: var(--foreground, #18181b); --k-muted: var(--muted-foreground, #5d5d66); --k-line: var(--border, #e4e4e8);
     --k-line-strong: color-mix(in oklab, var(--border-strong, #8a8a94) 55%, var(--k-line));
     /* The grey second line of a two-tone title; 3:1 or better as large text in both themes. */
-    --k-faint: color-mix(in oklab, var(--k-muted) 70%, var(--k-bg));
-    --k-accent: var(--k-ink); --k-accent-ink: var(--k-bg); --k-hi: var(--accent-text, var(--k-ink)); --k-hi-soft: var(--accent-soft, var(--k-sunken));
+    --k-faint: color-mix(in oklab, var(--k-muted) 88%, var(--k-bg));
+    --k-accent: var(--primary, var(--k-ink)); --k-accent-ink: var(--primary-foreground, var(--k-bg)); --k-hi: var(--accent-text, var(--k-ink)); --k-hi-soft: var(--accent-soft, var(--k-sunken));
     --k-focus: var(--brand, #bb4400); --k-danger: var(--danger, #c2272d);
-    --k-stage: var(--surface, #f7f7f8); --k-stage-dot: color-mix(in oklab, var(--k-ink) 14%, var(--k-stage));
-    --k-shadow: none;
+    --k-stage: var(--background, #f4f4f5); --k-stage-dot: color-mix(in oklab, var(--k-ink) 14%, var(--k-stage));
+    /* The window over a stage sits above it: a soft, long shadow in light, a deeper one in dark (see the dark block below). */
+    --k-shadow: 0 1px 2px rgb(16 16 24 / 6%), 0 24px 56px -28px rgb(16 16 24 / 28%);
+    --k-glow: color-mix(in oklab, var(--k-accent) 16%, transparent);
     --k-radius: 12px; --k-radius-lg: 16px; --k-radius-xl: 20px; --k-btn-radius: 999px;
     --k-tile-1: color-mix(in oklab, var(--k-ink) 5%, var(--k-bg)); --k-tile-2: color-mix(in oklab, var(--k-ink) 8%, var(--k-bg)); --k-tile-3: color-mix(in oklab, var(--k-ink) 11%, var(--k-bg)); --k-tile-4: color-mix(in oklab, var(--k-ink) 14%, var(--k-bg));
     background: var(--k-bg);
@@ -32,9 +34,11 @@
     position: relative;
     z-index: 1;
     margin-inline: auto;
-    max-inline-size: 1240px;
-    padding-inline: clamp(20px, 5cqi, 64px);
-    padding-block: clamp(64px, 10cqi, 128px);
+    /* One measure and gutter for every band and the site header, so their edges line up. */
+    max-inline-size: 1160px;
+    padding-inline: clamp(20px, 4cqi, 48px);
+    /* Sections breathe: about 120px between bands on a laptop, 56px on a phone. */
+    padding-block: clamp(56px, 8.5cqi, 120px);
   }
   [data-slot="block-inner"][data-width="narrow"] { max-inline-size: 960px; }
   [data-slot="block-inner"][data-width="wide"] { max-inline-size: 1440px; }
@@ -45,8 +49,8 @@
     align-items: center;
     gap: 8px;
     margin: 0;
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 13px;
+    line-height: 18px;
     font-weight: 500;
     color: var(--k-muted);
   }
@@ -63,17 +67,18 @@
     text-wrap: balance;
     color: var(--k-ink);
   }
-  [data-slot="block-title"][data-size="1"] { font-size: clamp(40px, 5cqi, 64px); line-height: 1.04; font-weight: 700; letter-spacing: -0.048em; }
-  [data-slot="block-title"][data-size="2"] { font-size: clamp(30px, 3.4cqi, 40px); line-height: 1.1; letter-spacing: -0.04em; }
-  [data-slot="block-title"][data-size="3"] { font-size: clamp(19px, 1.7cqi, 22px); line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; }
+  /* A marketing scale: the hero headline is the largest thing on the page (capped at 56px, set against beUI on 2026-11-30), section titles clearly lead their band. */
+  [data-slot="block-title"][data-size="1"] { font-size: clamp(38px, 4.6cqi, 56px); line-height: 1.02; letter-spacing: -0.035em; }
+  [data-slot="block-title"][data-size="2"] { font-size: clamp(28px, 3.2cqi, 40px); line-height: 1.08; letter-spacing: -0.03em; }
+  [data-slot="block-title"][data-size="3"] { font-size: clamp(18px, 1.5cqi, 21px); line-height: 1.25; font-weight: 500; letter-spacing: -0.015em; }
   /* Two-tone titles: the emphasised words land in grey. */
   [data-slot="block-em"] { font-style: normal; color: var(--k-faint); }
 
   [data-slot="block-lead"] {
     margin: 0;
-    max-width: 50ch;
-    font-size: clamp(16px, 1.3cqi, 18px);
-    line-height: 1.6;
+    max-width: 54ch;
+    font-size: clamp(16px, 1.35cqi, 19px);
+    line-height: 1.5;
     color: var(--k-muted);
     text-wrap: pretty;
   }
@@ -81,10 +86,10 @@
   /* The shared section opening. */
   [data-slot="block-header"] {
     display: grid;
-    gap: 20px 48px;
-    margin-bottom: clamp(36px, 5cqi, 64px);
+    gap: 18px 64px;
+    margin-bottom: clamp(36px, 5cqi, 72px);
   }
-  [data-slot="block-header-title"] { display: grid; gap: 18px; justify-items: start; }
+  [data-slot="block-header-title"] { display: grid; gap: 16px; justify-items: start; }
   [data-slot="block-header-aside"] { display: grid; gap: 16px; align-content: end; justify-items: start; }
   [data-slot="block-header"][data-align="center"] { justify-items: center; text-align: center; }
   [data-slot="block-header"][data-align="center"] :is([data-slot="block-header-title"], [data-slot="block-header-aside"]) { justify-items: center; }
@@ -100,11 +105,11 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 40px;
-    padding: 0 16px;
+    min-height: 44px;
+    padding: 0 20px;
     border: 0;
     border-radius: var(--k-btn-radius);
-    font: 500 14px/1 var(--font-sans, system-ui, sans-serif);
+    font: 500 15px/1 var(--font-sans, system-ui, sans-serif);
     letter-spacing: -0.005em;
     text-decoration: none;
     white-space: nowrap;
@@ -175,10 +180,13 @@
     padding: clamp(14px, 4.5cqi, 64px);
     padding-bottom: 0;
     border-radius: var(--k-radius-xl);
+    /* A lit stage: the accent glows from the top centre over a dot field that fades out, edged by one hairline. */
     background-color: var(--k-stage);
-    background-image: radial-gradient(var(--k-stage-dot) 1px, transparent 1.2px);
-    background-size: 16px 16px;
-    box-shadow: inset 0 0 0 1px var(--k-line);
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, var(--k-glow), transparent 62%),
+      radial-gradient(var(--k-stage-dot) 1px, transparent 1.2px);
+    background-size: auto, 16px 16px;
+    box-shadow: inset 0 0 0 1px var(--k-line), inset 0 1px 0 color-mix(in srgb, var(--edge-light, #fff) 40%, transparent);
     overflow: hidden;
   }
   [data-slot="block-window"] {
@@ -217,10 +225,11 @@
       max-width: 320px;
     }
   }
+  /* A floating note is a layer above the window: the overlay shadow says so (DESIGN-SYSTEM: overlays carry it). */
   [data-slot="block-float"] > * {
     border-radius: var(--k-radius);
     background: var(--k-surface);
-    box-shadow: 0 0 0 1px var(--k-line), var(--k-shadow);
+    box-shadow: 0 0 0 1px var(--k-line), var(--shadow-overlay, 0 12px 32px -12px rgb(0 0 0 / 24%));
   }
 
   /* ── Logos ────────────────────────────────────────── */

@@ -104,8 +104,8 @@ export function SignInForm({
   };
 
   return (
-    <form ref={form} noValidate data-slot="sign-in-form" aria-label={title} onSubmit={submit} className={cn("grid gap-5", className)}>
-      <div className="grid gap-1">
+    <form ref={form} noValidate data-slot="sign-in-form" aria-label={title} onSubmit={submit} className={cn("grid gap-2.5", className)}>
+      <div className="mb-3 grid gap-1">
         <h1 className="text-xl font-semibold tracking-tight">{title}</h1>
         {description && <p className="text-sm text-muted-foreground">{description}</p>}
       </div>
@@ -171,14 +171,14 @@ export function SignInForm({
         )}
       </div>
       {rememberMe && (
-        <div className="flex items-center gap-2">
+        <div className="-ms-[11px] flex items-center gap-0.5">
           <Checkbox id="remember" checked={values.remember} disabled={pending} onChange={(e) => setValues({ ...values, remember: e.target.checked })} />
           <Label htmlFor="remember" className="font-normal">
             Keep me signed in on this device
           </Label>
         </div>
       )}
-      <Button type="submit" loading={pending} className="w-full">
+      <Button type="submit" loading={pending} className="mt-2 w-full">
         {pending ? "Signing in…" : "Sign in"}
       </Button>
       {signUp && (

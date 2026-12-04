@@ -9,6 +9,7 @@ import {
 } from "react";
 import { cn } from "./lib/cn";
 import "./shared/segmented-plate.css";
+import "./segmented-control.css";
 
 /** With an icon, the option shows only the icon and `label` becomes its accessible name and tooltip. */
 export type SegmentedOption = { value: string; label: string; icon?: ReactNode };
@@ -85,7 +86,9 @@ export function SegmentedControl({
       onKeyDown={move}
       className={cn(
         // Too many options for a narrow screen scroll sideways instead of spilling out.
-        "relative inline-flex max-w-full overflow-x-auto rounded-touch bg-sunken p-[3px] shadow-sunken [scrollbar-width:none]",
+        // w-fit: a grid or flex parent must not stretch the track past its options (a set width is never stretched),
+        // while the parent can still centre it.
+        "relative inline-flex w-fit max-w-full overflow-x-auto rounded-touch p-[3px] [scrollbar-width:none]",
         className,
       )}
     >
@@ -118,7 +121,8 @@ export function SegmentedControl({
             aria-label={option.icon ? option.label : undefined}
             title={option.icon ? option.label : undefined}
             onClick={() => onValueChange(option.value)}
-            className="relative z-10 inline-flex shrink-0 h-[calc(var(--control-height)-6px)] min-w-10 items-center justify-center rounded-[calc(var(--radius-touch)-3px)] px-3 text-[13px] font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring aria-checked:text-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0"
+            data-slot="segmented-option"
+            className="relative z-10 inline-flex shrink-0 min-w-10 items-center justify-center rounded-[calc(var(--radius-touch)-3px)] px-3 text-[13px] font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring aria-checked:text-[var(--segment-on)] [&_svg]:size-4 [&_svg]:shrink-0"
           >
             {option.icon ?? option.label}
           </button>

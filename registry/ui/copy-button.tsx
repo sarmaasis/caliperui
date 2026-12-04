@@ -37,9 +37,9 @@ async function writeClipboard(value: string) {
 }
 
 /**
- * Copies a value and confirms what was copied, shortened in mono, on a small
- * ticket above the button. If the browser blocks the clipboard, the ticket
- * offers the value selected so it can be copied by hand.
+ * Copies a value; the button turns to "Copied" and screen readers hear what was
+ * copied. If the browser blocks the clipboard, a ticket above the button offers
+ * the value selected so it can be copied by hand.
  */
 export function CopyButton({
   value,
@@ -57,7 +57,7 @@ export function CopyButton({
   value: string;
   /** Accessible name, e.g. "Copy live secret key". */
   label: string;
-  /** What the ticket shows; defaults to the value shortened in the middle. */
+  /** What screen readers hear after "Copied"; defaults to the value shortened in the middle. */
   display?: string;
   iconOnly?: boolean;
   variant?: ButtonProps["variant"];
@@ -100,10 +100,8 @@ export function CopyButton({
     >
       <span data-slot="copy-ticket" data-state={state} role={state === "failed" ? "alert" : "status"} aria-live={state === "failed" ? "assertive" : "polite"}>
         {copied && (
-          <span data-slot="copy-ticket-body">
-            <Check aria-hidden="true" />
-            Copied <span className="font-mono text-[11px] opacity-75">{display ?? shortenValue(value)}</span>
-          </span>
+          // The button itself shows "Copied"; this line is for screen readers only.
+          <span className="sr-only">Copied {display ?? shortenValue(value)}</span>
         )}
         {state === "failed" && (
           <span data-slot="copy-ticket-body" data-tone="error">

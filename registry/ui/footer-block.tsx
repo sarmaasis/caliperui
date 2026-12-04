@@ -2,7 +2,7 @@
 
 import { ArrowRight, Check } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { BlockRoot } from "./block-concept";
+import { BlockActions, BlockRoot, BlockTitle, type BlockAction } from "./block-concept";
 import { cn } from "./lib/cn";
 import "./footer-block.css";
 
@@ -40,22 +40,28 @@ function Wordmark({ children }: { children: string }) {
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value.trim());
 
 /**
- * The page's last word: what the company is, where everything lives, an
- * optional newsletter that confirms in place, the legal line, and the name
- * set as a wordmark across the full width of the band.
+ * The page's last word: an optional closing line with one action, what the
+ * company is, where everything lives, an optional newsletter that confirms in
+ * place, the legal line, and the name set as a soft wordmark across the band.
  */
 export function FooterBlock({
   brand,
   tagline,
+  statement,
+  action,
   columns,
   newsletter,
   legal,
   status,
-  wordmark = true,
+  wordmark = false,
   className,
 }: {
   brand: string;
   tagline?: string;
+  /** A closing line in display type above the links, e.g. "Less reconciling. More forecasting." */
+  statement?: ReactNode;
+  /** One action beside the closing line. */
+  action?: BlockAction;
   columns: readonly BlockFooterColumn[];
   /** An email sign-up. `onSubmit` may return a promise; the field confirms when it settles. */
   newsletter?: { label: string; note?: string; onSubmit?: (email: string) => void | Promise<void> };
@@ -63,7 +69,7 @@ export function FooterBlock({
   legal?: ReactNode;
   /** A live system status line, e.g. { label: "All systems normal", href: "https://status…" }. */
   status?: { label: string; href: string };
-  /** Set the brand as a full-width wordmark at the foot. */
+  /** Set the brand as a full-width wordmark at the foot. Off by default; it suits a landing page, not every page. */
   wordmark?: boolean;
   className?: string;
 }) {
@@ -83,15 +89,21 @@ export function FooterBlock({
   }
 
   return (
-    <BlockRoot as="footer" tone="sunken" className={className} innerClassName="!pb-0">
-      <div data-slot="footer-block" className="grid gap-[clamp(40px,6cqi,72px)]">
-        <div className="grid gap-12 @[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-          <div className="grid content-start gap-6">
+    <BlockRoot as="footer" tone="sunken" className={className} innerClassName={wordmark ? "!pb-0" : "!pt-[clamp(40px,5cqi,56px)] !pb-8"}>
+      <div data-slot="footer-block" className="grid gap-[clamp(32px,4.5cqi,48px)]">
+        {statement && (
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-b border-[var(--k-line)] pb-[clamp(40px,6cqi,64px)]">
+            <BlockTitle className="max-w-[20ch]">{statement}</BlockTitle>
+            {action && <BlockActions primary={action} />}
+          </div>
+        )}
+        <div className="grid gap-10 @[900px]:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] @[900px]:gap-12">
+          <div className="grid content-start gap-5">
             <p data-slot="footer-brand">{brand}</p>
-            {tagline && <p className="max-w-[36ch] text-[15px] leading-6 text-[var(--k-muted)]">{tagline}</p>}
+            {tagline && <p className="-mt-2 max-w-[34ch] text-sm leading-6 text-[var(--k-muted)]">{tagline}</p>}
             {newsletter &&
               (state === "done" ? (
-                <p role="status" className="flex items-center gap-2 text-[15px]">
+                <p role="status" className="flex items-center gap-2 text-sm">
                   <Check aria-hidden="true" className="size-4 text-[var(--k-hi)]" />
                   Check {email.trim()} to confirm.
                 </p>
@@ -122,11 +134,12 @@ export function FooterBlock({
                 </form>
               ))}
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 @[640px]:grid-cols-[repeat(var(--cols),minmax(0,1fr))]" style={{ ["--cols" as string]: Math.min(columns.length, 4) }}>
+          {/* Columns are capped and packed to the right edge, so two columns do not spread across the band and four still fit. */}
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 @[640px]:grid-cols-[repeat(var(--cols),minmax(0,9rem))] @[640px]:justify-end @[640px]:gap-x-8" style={{ ["--cols" as string]: Math.min(columns.length, 4) }}>
             {columns.map((column) => (
-              <div key={column.title} className="grid content-start gap-4">
+              <div key={column.title} className="grid content-start gap-3.5">
                 <h2 data-slot="footer-heading">{column.title}</h2>
-                <ul className="m-0 grid list-none gap-2.5 p-0">
+                <ul className="m-0 grid list-none gap-2 p-0">
                   {column.links.map((link) => (
                     <li key={link.label}><a href={link.href} data-slot="footer-block-link">{link.label}</a></li>
                   ))}
@@ -135,7 +148,7 @@ export function FooterBlock({
             ))}
           </nav>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-[var(--k-line-strong)] pt-6 text-[13px] text-[var(--k-muted)]">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-[var(--k-line)] pt-6 text-[13px] text-[var(--k-muted)]">
           {legal && <div>{legal}</div>}
           {status && (
             <a href={status.href} className="inline-flex items-center gap-2 hover:text-[var(--k-ink)]">

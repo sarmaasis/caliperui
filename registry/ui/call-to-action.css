@@ -2,7 +2,8 @@
 @layer theme, base, components, utilities;
 
 @layer components {
+  /* A quiet neutral fill, not a hue: the button carries the colour. */
   [data-slot="cta"][data-tone="tinted"] > div {
-    background: color-mix(in srgb, var(--chart-1) 9%, var(--surface));
+    background: color-mix(in srgb, var(--foreground) 3%, var(--background));
   }
 }

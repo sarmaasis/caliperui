@@ -10,13 +10,27 @@
   }
   /* The wash carries its own fade (a gradient in line-chart.tsx), so the path itself is fully opaque. */
   [data-slot="line-chart"][data-visible="true"] [data-slot="chart-wash"] {
-    animation: caliper-chart-fade var(--duration-showcase) var(--ease-out);
+    animation: caliper-sparkline var(--duration-showcase) var(--ease-showcase);
   }
   [data-slot="line-chart"][data-visible="true"] [data-slot="chart-line"] {
     animation: caliper-chart-draw var(--duration-showcase) var(--ease-showcase);
   }
+  [data-slot="chart-axis-pill"] {
+    position: absolute;
+    top: -3px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--foreground);
+    color: var(--background);
+    font-weight: 500;
+    line-height: 16px;
+    white-space: nowrap;
+    font-family: var(--font-figure); font-variant-numeric: tabular-nums;
+    transition: left var(--duration-normal) var(--ease-out), translate var(--duration-normal) var(--ease-out);
+  }
   @media (prefers-reduced-motion: reduce) {
-    [data-slot="chart-line"] {
+    [data-slot="chart-line"],
+  [data-slot="chart-axis-pill"] {
       transition: none;
       animation: none !important;
     }

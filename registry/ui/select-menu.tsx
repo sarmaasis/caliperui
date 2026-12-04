@@ -1,7 +1,7 @@
 "use client";
 
 import * as Popover from "@radix-ui/react-popover";
-import { Check, ChevronsUpDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import {
   useEffect,
   useId,
@@ -14,6 +14,7 @@ import {
 } from "react";
 import { cn } from "./lib/cn";
 import "./shared/select.css";
+import "./shared/select-menu-chevron.css";
 import "./shared/input-2.css";
 import "./select-menu.css";
 
@@ -190,7 +191,7 @@ export function SelectMenu({
             </option>
           ))}
         </select>
-        <ChevronsUpDown aria-hidden="true" className={cn("pointer-events-none absolute top-1/2 size-4 -translate-y-1/2 text-muted-foreground", size === "sm" ? "right-2.5" : "right-3")} />
+        <ChevronDown aria-hidden="true" className={cn("pointer-events-none absolute top-1/2 size-4 -translate-y-1/2 text-muted-foreground", size === "sm" ? "right-2.5" : "right-3")} />
       </span>
     );
   }
@@ -231,7 +232,7 @@ export function SelectMenu({
             <span className="truncate">{selected ? selected.label : placeholder}</span>
             {selected?.code && <span data-slot="select-menu-code" className="shrink-0">{selected.code}</span>}
           </span>
-          <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+          <ChevronDown aria-hidden="true" data-slot="select-menu-chevron" className="size-4 shrink-0 text-muted-foreground" />
         </button>
       </Popover.Trigger>
       {name && <input type="hidden" name={name} value={value ?? ""} />}
@@ -285,10 +286,10 @@ export function SelectMenu({
                   setOpen(false);
                 }}
               >
-                <span className="grid size-4 place-items-center">{option.value === value && <Check aria-hidden="true" className="size-4" />}</span>
                 {option.icon && <span data-slot="select-menu-icon" aria-hidden="true">{option.icon}</span>}
                 <span className="min-w-0 flex-1 truncate">{option.label}</span>
                 {option.code && <span data-slot="select-menu-code">{option.code}</span>}
+                <span className="grid size-4 place-items-center">{option.value === value && <Check aria-hidden="true" className="size-4" />}</span>
               </div>
             ))}
           </div>

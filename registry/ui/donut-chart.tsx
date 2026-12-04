@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { Pin } from "lucide-react";
+import { useState, type CSSProperties } from "react";
 import { AnimatedCounter } from "./animated-counter";
 import {
   ChartTable,
@@ -84,7 +85,7 @@ export function DonutChart({
                 r="76"
                 fill="none"
                 stroke="var(--muted)"
-                strokeWidth="24"
+                strokeWidth="16"
               />
               {parts.map((item, index) => {
                 const share =
@@ -93,6 +94,10 @@ export function DonutChart({
                     : (item.value / total) * 100;
                 const offset = parts.slice(0, index).reduce((sum, part) => sum + (hidden.includes(part.id) || !total ? 0 : part.value / total * 100), 0);
                 const angle = ((offset + share / 2) / 100) * Math.PI * 2;
+                // Round caps reach half the stroke (8 of 477 units, ~1.7 of 100) past each end of the dash, so the dash is
+                // shortened by both caps plus a hairline gap and centred in its slice. A sliver keeps a dot so it stays visible.
+                const dash = share > 0 ? Math.max(0.01, share - 4.6) : 0;
+                const start = offset + share / 2 - dash / 2;
                 return (
                   <circle
                     key={item.id}
@@ -102,17 +107,20 @@ export function DonutChart({
                     r="76"
                     fill="none"
                     stroke={item.color ?? colorOf(item.id, index)}
-                    strokeWidth={active?.id === item.id ? 28 : 24}
+                    strokeWidth={active?.id === item.id ? 20 : 16}
+                    strokeLinecap="round"
                     pathLength="100"
-                    strokeDasharray={`${Math.max(0, share - 1.2)} ${100 - Math.max(0, share - 1.2)}`}
-                    strokeDashoffset={-offset}
+                    strokeDasharray={`${Math.max(0, dash)} ${100 - Math.max(0, dash)}`}
+                    strokeDashoffset={-start}
                     style={{
-                      opacity: active && active.id !== item.id ? 0.35 : 1,
+                      "--from": offset,
+                      "--share": share,
+                      opacity: dash <= 0 ? 0 : active && active.id !== item.id ? 0.35 : 1,
                       transform:
                         active?.id === item.id
                           ? `translate(${Math.cos(angle) * 3}px,${Math.sin(angle) * 3}px)`
                           : "translate(0,0)",
-                    }}
+                    } as CSSProperties}
                     onPointerEnter={() => setPreview(item.id)}
                     onPointerLeave={() => setPreview(null)}
                     onClick={() =>
@@ -158,7 +166,7 @@ export function DonutChart({
             }}
           >
             {parts.map((item, index) => (
-              <div key={item.id} className="flex items-center gap-1">
+              <div key={item.id} className="group flex items-center gap-1">
                 <button
                   type="button"
                   data-slot="donut-legend"
@@ -175,15 +183,24 @@ export function DonutChart({
                   onBlur={() => setPreview(null)}
                   onPointerEnter={() => setPreview(item.id)}
                   onPointerLeave={() => setPreview(null)}
-                  className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-control px-2 text-left text-xs outline-none hover:bg-muted active:bg-[var(--raised-press)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring"
+                  className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 rounded-[10px] px-2.5 py-1.5 text-left text-[13px] outline-none hover:bg-muted active:bg-[var(--raised-press)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <span
                     aria-hidden="true"
                     className="size-2 shrink-0 rounded-full"
                     style={{ background: item.color ?? colorOf(item.id, index) }}
                   />
-                  <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                  <strong className="font-medium tabular-nums">
+                  <span className="grid min-w-0 flex-1 gap-1">
+                    <span className="truncate">{item.label}</span>
+                    {/* Share of the whole as a hairline, so the list reads as proportions before the numbers are read. */}
+                    <span aria-hidden="true" data-slot="donut-share" className="h-[3px] rounded-full bg-[color-mix(in_srgb,var(--foreground)_7%,transparent)]">
+                      <span
+                        className="block h-full rounded-full"
+                        style={{ width: `${(item.value / whole) * 100}%`, background: item.color ?? colorOf(item.id, index) }}
+                      />
+                    </span>
+                  </span>
+                  <strong className="w-12 text-right font-medium tabular-nums">
                     {numberText(item.value)}
                   </strong>
                   <span className="w-8 text-right tabular-nums text-muted-foreground">
@@ -192,12 +209,12 @@ export function DonutChart({
                 </button>
                 <button
                   type="button"
-                  className="caliper-icon-button text-xs"
+                  className="caliper-icon-button text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 aria-pressed:text-foreground aria-pressed:opacity-100 [@media(hover:none)]:opacity-100"
                   aria-label={`Pin ${item.label}`}
                   aria-pressed={pinned === item.id}
                   onClick={() => setPinned(pinned === item.id ? null : item.id)}
                 >
-                  ⌖
+                  <Pin aria-hidden="true" className="size-3.5" />
                 </button>
               </div>
             ))}

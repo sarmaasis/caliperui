@@ -52,7 +52,7 @@ export function NotFoundPage({
       {actions && <div className="flex flex-wrap items-center justify-center gap-3">{actions}</div>}
       {suggestions && suggestions.length > 0 && (
         <nav aria-label="Suggested pages" className="w-full text-left">
-          <ul className="divide-y divide-border rounded-overlay border border-border">
+          <ul className="divide-y divide-border rounded-overlay border border-border bg-surface">
             {suggestions.map((s) => (
               <li key={s.href + s.label}>
                 <a href={s.href} data-slot="suggestion">

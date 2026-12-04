@@ -15,6 +15,20 @@ import "./navigation-menu.css";
  * ↓ opens it, Tab walks its links, Escape closes it and returns to its item.
  * Below a tablet width use a drawer instead: a flyout is a pointer pattern.
  */
+// The left and right edges the panel must stay within: the window, narrowed by any ancestor that clips overflow.
+function clipEdges(from: HTMLElement) {
+  let left = 16;
+  let right = window.innerWidth - 16;
+  for (let el = from.parentElement; el && el !== document.body; el = el.parentElement) {
+    if (/hidden|clip|auto|scroll/.test(getComputedStyle(el).overflowX)) {
+      const r = el.getBoundingClientRect();
+      left = Math.max(left, r.left + 8);
+      right = Math.min(right, r.right - 8);
+    }
+  }
+  return { left, right };
+}
+
 export function NavigationMenu({ className, children, ...props }: ComponentProps<typeof Primitive.Root>) {
   const [root, setRoot] = useState<HTMLElement | null>(null);
   // The panel starts under its item and glides to the next one, but never past the window edge.
@@ -24,6 +38,9 @@ export function NavigationMenu({ className, children, ...props }: ComponentProps
     if (!anchor) return;
     let wasOpen = false;
     const place = () => {
+      // The panel's columns narrow to the room it really has (padding and border of the frame taken off).
+      const room = clipEdges(root);
+      root.style.setProperty("--nav-room", `${Math.round(room.right - room.left - 18)}px`);
       const viewport = anchor.querySelector<HTMLElement>('[data-slot="navigation-viewport"]');
       const trigger = root.querySelector<HTMLElement>('[data-slot="navigation-item-control"][data-state="open"]');
       if (!viewport || !trigger) {
@@ -33,7 +50,9 @@ export function NavigationMenu({ className, children, ...props }: ComponentProps
       const width = parseFloat(viewport.style.getPropertyValue("--radix-navigation-menu-viewport-width")) || viewport.offsetWidth;
       const box = root.getBoundingClientRect();
       const wanted = trigger.getBoundingClientRect().left - box.left - 8;
-      const left = Math.max(16 - box.left, Math.min(wanted, window.innerWidth - 16 - width - box.left));
+      // Stay inside the window and inside the nearest container that clips, such as a scrolling layout or a preview.
+      const edges = clipEdges(root);
+      const left = Math.max(edges.left - box.left, Math.min(wanted, edges.right - width - box.left));
       anchor.toggleAttribute("data-instant", !wasOpen);
       anchor.style.setProperty("--nav-offset", `${Math.round(left)}px`);
       wasOpen = true;

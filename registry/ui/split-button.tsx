@@ -56,7 +56,7 @@ type ChoiceMode = Shared & {
 };
 
 const optionRow =
-  "items-start py-2 pl-8 max-md:min-h-[52px] [&_[data-slot=split-check]]:absolute [&_[data-slot=split-check]]:left-2.5 [&_[data-slot=split-check]]:top-2.5";
+  "items-start py-2 pl-2.5 pr-9 max-md:min-h-[52px] [&_[data-slot=split-check]]:absolute [&_[data-slot=split-check]]:right-2.5 [&_[data-slot=split-check]]:top-2.5";
 
 /**
  * A primary action joined to its close alternatives. In choice mode the
@@ -105,7 +105,7 @@ export function SplitButton(props: ActionsMode | ChoiceMode) {
                   value={option.value}
                   disabled={option.disabled}
                   data-slot="dropdown-item"
-                  className={`relative z-10 flex cursor-default select-none gap-2.5 rounded-[8px] px-2.5 text-[13px] outline-none data-[disabled]:opacity-60 ${optionRow}`}
+                  className={`relative z-10 flex cursor-default select-none gap-2.5 rounded-[10px] text-[13px] outline-none data-[disabled]:opacity-60 ${optionRow}`}
                 >
                   <span data-slot="split-check" className="flex size-4 items-center justify-center">
                     <Primitive.ItemIndicator>

@@ -52,6 +52,11 @@
           "target": "components/ui/avatar.tsx"
         },
         {
+          "path": "registry/ui/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-group.tsx"
+        },
+        {
           "path": "registry/ui/block-concept.tsx",
           "type": "registry:ui",
           "target": "components/ui/block-concept.tsx"
@@ -110,6 +115,16 @@
           "path": "registry/ui/avatar.css",
           "type": "registry:file",
           "target": "components/ui/avatar.css"
+        },
+        {
+          "path": "registry/ui/avatar-group.css",
+          "type": "registry:file",
+          "target": "components/ui/avatar-group.css"
+        },
+        {
+          "path": "registry/ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
         },
         {
           "path": "registry/ui/block-concept.css",
@@ -200,6 +215,45 @@
         "license": "MIT",
         "family": "disclosure",
         "docs": "/docs/components/accordion"
+      }
+    },
+    {
+      "name": "activity-indicator",
+      "type": "registry:ui",
+      "title": "Activity indicator",
+      "description": "One indicator for work in progress. A bar or a ring draws the done part as a thin travelling trace that lies flat when the work is finished; without a value it sweeps. The cradle is for waiting with no amount: its end balls swing in turn with pendulum timing.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/activity-indicator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/activity-indicator.tsx"
+        },
+        {
+          "path": "registry/ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "registry/ui/activity-indicator.css",
+          "type": "registry:file",
+          "target": "components/ui/activity-indicator.css"
+        }
+      ],
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "tier": "free",
+        "license": "MIT",
+        "family": "changing-values",
+        "docs": "/docs/components/activity-indicator"
       }
     },
     {
@@ -590,6 +644,45 @@
       }
     },
     {
+      "name": "balance-meter",
+      "type": "registry:ui",
+      "title": "Balance meter",
+      "description": "A reading that should sit at the centre, such as a tilt, a balance or a drift. A bubble rides a hairline scale and springs to the reading; inside the shaded tolerance band it turns green and reads Level.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/balance-meter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/balance-meter.tsx"
+        },
+        {
+          "path": "registry/ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "registry/ui/balance-meter.css",
+          "type": "registry:file",
+          "target": "components/ui/balance-meter.css"
+        }
+      ],
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "tier": "free",
+        "license": "MIT",
+        "family": "changing-values",
+        "docs": "/docs/components/balance-meter"
+      }
+    },
+    {
       "name": "bar-chart",
       "type": "registry:ui",
       "title": "Bar chart",
@@ -611,11 +704,6 @@
           "path": "registry/ui/lib/cn.ts",
           "type": "registry:ui",
           "target": "components/ui/lib/cn.ts"
-        },
-        {
-          "path": "registry/ui/shared/bar-chart.css",
-          "type": "registry:file",
-          "target": "components/ui/shared/bar-chart.css"
         },
         {
           "path": "registry/ui/bar-chart.css",
@@ -751,45 +839,6 @@
       }
     },
     {
-      "name": "blinds-reveal",
-      "type": "registry:ui",
-      "title": "Blinds reveal",
-      "description": "Content behind a row of slats that fold away one after another as the block scrolls into view, or when told to. Alternate slats fold to opposite edges, and the content underneath settles from a touch larger.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://caliperui.site/r/styles.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/blinds-reveal.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/blinds-reveal.tsx"
-        },
-        {
-          "path": "registry/ui/lib/cn.ts",
-          "type": "registry:ui",
-          "target": "components/ui/lib/cn.ts"
-        },
-        {
-          "path": "registry/ui/blinds-reveal.css",
-          "type": "registry:file",
-          "target": "components/ui/blinds-reveal.css"
-        }
-      ],
-      "categories": [
-        "motion"
-      ],
-      "meta": {
-        "tier": "free",
-        "license": "MIT",
-        "family": "media",
-        "docs": "/docs/components/blinds-reveal"
-      }
-    },
-    {
       "name": "blog-grid",
       "type": "registry:ui",
       "title": "Blog grid",
@@ -836,6 +885,11 @@
           "path": "registry/ui/shared/prompt-suggestion.css",
           "type": "registry:file",
           "target": "components/ui/shared/prompt-suggestion.css"
+        },
+        {
+          "path": "registry/ui/shared/section-title.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/section-title.css"
         },
         {
           "path": "registry/ui/blog-grid.css",
@@ -922,6 +976,11 @@
           "path": "registry/ui/avatar.css",
           "type": "registry:file",
           "target": "components/ui/avatar.css"
+        },
+        {
+          "path": "registry/ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
         },
         {
           "path": "registry/ui/block-concept.css",
@@ -1366,6 +1425,11 @@
           "target": "components/ui/select-menu.tsx"
         },
         {
+          "path": "registry/ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "registry/ui/switch.tsx",
           "type": "registry:ui",
           "target": "components/ui/switch.tsx"
@@ -1481,14 +1545,29 @@
           "target": "components/ui/shared/segmented-plate.css"
         },
         {
+          "path": "registry/ui/segmented-control.css",
+          "type": "registry:file",
+          "target": "components/ui/segmented-control.css"
+        },
+        {
           "path": "registry/ui/shared/select.css",
           "type": "registry:file",
           "target": "components/ui/shared/select.css"
         },
         {
+          "path": "registry/ui/shared/select-menu-chevron.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/select-menu-chevron.css"
+        },
+        {
           "path": "registry/ui/select-menu.css",
           "type": "registry:file",
           "target": "components/ui/select-menu.css"
+        },
+        {
+          "path": "registry/ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
         },
         {
           "path": "registry/ui/switch.css",
@@ -1533,6 +1612,11 @@
           "path": "registry/ui/lib/cn.ts",
           "type": "registry:ui",
           "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "registry/ui/shared/section-title.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/section-title.css"
         },
         {
           "path": "registry/ui/call-to-action.css",
@@ -1682,6 +1766,11 @@
           "target": "components/ui/avatar.css"
         },
         {
+          "path": "registry/ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
+        },
+        {
           "path": "registry/ui/block-concept.css",
           "type": "registry:file",
           "target": "components/ui/block-concept.css"
@@ -1819,6 +1908,11 @@
           "path": "registry/ui/shared/chip-option.css",
           "type": "registry:file",
           "target": "components/ui/shared/chip-option.css"
+        },
+        {
+          "path": "registry/ui/chip-group.css",
+          "type": "registry:file",
+          "target": "components/ui/chip-group.css"
         }
       ],
       "categories": [
@@ -1829,45 +1923,6 @@
         "license": "MIT",
         "family": "choices",
         "docs": "/docs/components/chip-group"
-      }
-    },
-    {
-      "name": "clip-reveal",
-      "type": "registry:ui",
-      "title": "Clip reveal",
-      "description": "Uncovers an image or section with a wipe as it scrolls into view, the content settling from a slight zoom behind the edge. From any side or as an iris from the middle, once or every time.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://caliperui.site/r/styles.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/clip-reveal.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/clip-reveal.tsx"
-        },
-        {
-          "path": "registry/ui/lib/cn.ts",
-          "type": "registry:ui",
-          "target": "components/ui/lib/cn.ts"
-        },
-        {
-          "path": "registry/ui/clip-reveal.css",
-          "type": "registry:file",
-          "target": "components/ui/clip-reveal.css"
-        }
-      ],
-      "categories": [
-        "motion"
-      ],
-      "meta": {
-        "tier": "free",
-        "license": "MIT",
-        "family": "media",
-        "docs": "/docs/components/clip-reveal"
       }
     },
     {
@@ -1898,6 +1953,11 @@
           "path": "registry/ui/shared/accordion-panel.css",
           "type": "registry:file",
           "target": "components/ui/shared/accordion-panel.css"
+        },
+        {
+          "path": "registry/ui/collapsible.css",
+          "type": "registry:file",
+          "target": "components/ui/collapsible.css"
         }
       ],
       "categories": [
@@ -1916,6 +1976,7 @@
       "title": "Combobox",
       "description": "A searchable select with grouped options and keywords.",
       "dependencies": [
+        "@radix-ui/react-popover",
         "clsx",
         "lucide-react",
         "tailwind-merge"
@@ -2066,7 +2127,7 @@
       "name": "contact-section",
       "type": "registry:ui",
       "title": "Contact section",
-      "description": "A contact form beside the ways to reach a team.",
+      "description": "A contact form beside the direct ways to reach a team, laid over a photo of the place with the people who answer and their local time.",
       "dependencies": [
         "@radix-ui/react-popover",
         "@radix-ui/react-slot",
@@ -2082,6 +2143,16 @@
           "path": "registry/ui/alert.tsx",
           "type": "registry:ui",
           "target": "components/ui/alert.tsx"
+        },
+        {
+          "path": "registry/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar.tsx"
+        },
+        {
+          "path": "registry/ui/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-group.tsx"
         },
         {
           "path": "registry/ui/button.tsx",
@@ -2124,6 +2195,11 @@
           "target": "components/ui/select-menu.tsx"
         },
         {
+          "path": "registry/ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "registry/ui/textarea.tsx",
           "type": "registry:ui",
           "target": "components/ui/textarea.tsx"
@@ -2139,6 +2215,16 @@
           "target": "components/ui/alert.css"
         },
         {
+          "path": "registry/ui/avatar.css",
+          "type": "registry:file",
+          "target": "components/ui/avatar.css"
+        },
+        {
+          "path": "registry/ui/avatar-group.css",
+          "type": "registry:file",
+          "target": "components/ui/avatar-group.css"
+        },
+        {
           "path": "registry/ui/shared/loading-indicator.css",
           "type": "registry:file",
           "target": "components/ui/shared/loading-indicator.css"
@@ -2147,6 +2233,11 @@
           "path": "registry/ui/button.css",
           "type": "registry:file",
           "target": "components/ui/button.css"
+        },
+        {
+          "path": "registry/ui/shared/section-title.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/section-title.css"
         },
         {
           "path": "registry/ui/feedback.css",
@@ -2189,9 +2280,19 @@
           "target": "components/ui/shared/select.css"
         },
         {
+          "path": "registry/ui/shared/select-menu-chevron.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/select-menu-chevron.css"
+        },
+        {
           "path": "registry/ui/select-menu.css",
           "type": "registry:file",
           "target": "components/ui/select-menu.css"
+        },
+        {
+          "path": "registry/ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
         },
         {
           "path": "registry/ui/textarea.css",
@@ -2291,6 +2392,11 @@
           "target": "components/ui/select-menu.tsx"
         },
         {
+          "path": "registry/ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "registry/ui/stage-scope.tsx",
           "type": "registry:ui",
           "target": "components/ui/stage-scope.tsx"
@@ -2314,6 +2420,11 @@
           "path": "registry/ui/alert.css",
           "type": "registry:file",
           "target": "components/ui/alert.css"
+        },
+        {
+          "path": "registry/ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
         },
         {
           "path": "registry/ui/block-concept.css",
@@ -2344,6 +2455,11 @@
           "path": "registry/ui/contact-template.css",
           "type": "registry:file",
           "target": "components/ui/contact-template.css"
+        },
+        {
+          "path": "registry/ui/shared/faq-marker.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/faq-marker.css"
         },
         {
           "path": "registry/ui/faq-block.css",
@@ -2396,9 +2512,19 @@
           "target": "components/ui/shared/select.css"
         },
         {
+          "path": "registry/ui/shared/select-menu-chevron.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/select-menu-chevron.css"
+        },
+        {
           "path": "registry/ui/select-menu.css",
           "type": "registry:file",
           "target": "components/ui/select-menu.css"
+        },
+        {
+          "path": "registry/ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
         },
         {
           "path": "registry/ui/shared/skip-link.css",
@@ -2552,6 +2678,16 @@
       ],
       "files": [
         {
+          "path": "registry/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar.tsx"
+        },
+        {
+          "path": "registry/ui/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-group.tsx"
+        },
+        {
           "path": "registry/ui/block-concept.tsx",
           "type": "registry:ui",
           "target": "components/ui/block-concept.tsx"
@@ -2570,6 +2706,21 @@
           "path": "registry/ui/stage-scope.tsx",
           "type": "registry:ui",
           "target": "components/ui/stage-scope.tsx"
+        },
+        {
+          "path": "registry/ui/avatar.css",
+          "type": "registry:file",
+          "target": "components/ui/avatar.css"
+        },
+        {
+          "path": "registry/ui/avatar-group.css",
+          "type": "registry:file",
+          "target": "components/ui/avatar-group.css"
+        },
+        {
+          "path": "registry/ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
         },
         {
           "path": "registry/ui/block-concept.css",
@@ -2654,11 +2805,6 @@
           "path": "registry/ui/lib/cn.ts",
           "type": "registry:ui",
           "target": "components/ui/lib/cn.ts"
-        },
-        {
-          "path": "registry/ui/shared/bulk-bar.css",
-          "type": "registry:file",
-          "target": "components/ui/shared/bulk-bar.css"
         },
         {
           "path": "registry/ui/shared/chip-option.css",
@@ -3074,6 +3220,7 @@
       "dependencies": [
         "clsx",
         "d3-shape",
+        "lucide-react",
         "tailwind-merge"
       ],
       "devDependencies": [
@@ -3406,6 +3553,11 @@
           "target": "components/ui/lib/cn.ts"
         },
         {
+          "path": "registry/ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "registry/ui/stage-scope.tsx",
           "type": "registry:ui",
           "target": "components/ui/stage-scope.tsx"
@@ -3419,6 +3571,11 @@
           "path": "registry/ui/textarea.tsx",
           "type": "registry:ui",
           "target": "components/ui/textarea.tsx"
+        },
+        {
+          "path": "registry/ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
         },
         {
           "path": "registry/ui/block-concept.css",
@@ -3494,6 +3651,11 @@
           "path": "registry/ui/input.css",
           "type": "registry:file",
           "target": "components/ui/input.css"
+        },
+        {
+          "path": "registry/ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
         },
         {
           "path": "registry/ui/shared/skip-link.css",
@@ -3595,9 +3757,19 @@
           "target": "components/ui/stage-scope.tsx"
         },
         {
+          "path": "registry/ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
+        },
+        {
           "path": "registry/ui/block-concept.css",
           "type": "registry:file",
           "target": "components/ui/block-concept.css"
+        },
+        {
+          "path": "registry/ui/shared/faq-marker.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/faq-marker.css"
         },
         {
           "path": "registry/ui/faq-block.css",
@@ -3645,6 +3817,11 @@
           "target": "components/ui/lib/cn.ts"
         },
         {
+          "path": "registry/ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "registry/ui/shared/field-message.css",
           "type": "registry:file",
           "target": "components/ui/shared/field-message.css"
@@ -3658,6 +3835,11 @@
           "path": "registry/ui/field.css",
           "type": "registry:file",
           "target": "components/ui/field.css"
+        },
+        {
+          "path": "registry/ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
         }
       ],
       "categories": [
@@ -3742,6 +3924,11 @@
           "path": "registry/ui/stage-scope.tsx",
           "type": "registry:ui",
           "target": "components/ui/stage-scope.tsx"
+        },
+        {
+          "path": "registry/ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
         },
         {
           "path": "registry/ui/block-concept.css",
@@ -4167,6 +4354,11 @@
           "target": "components/ui/template-page.tsx"
         },
         {
+          "path": "registry/ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
+        },
+        {
           "path": "registry/ui/block-concept.css",
           "type": "registry:file",
           "target": "components/ui/block-concept.css"
@@ -4245,6 +4437,11 @@
       ],
       "files": [
         {
+          "path": "registry/ui/animated-counter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-counter.tsx"
+        },
+        {
           "path": "registry/ui/chart-parts.tsx",
           "type": "registry:ui",
           "target": "components/ui/chart-parts.tsx"
@@ -4255,9 +4452,19 @@
           "target": "components/ui/lib/cn.ts"
         },
         {
+          "path": "registry/ui/lib/motion-tokens.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/motion-tokens.ts"
+        },
+        {
           "path": "registry/ui/line-chart.tsx",
           "type": "registry:ui",
           "target": "components/ui/line-chart.tsx"
+        },
+        {
+          "path": "registry/ui/animated-counter.css",
+          "type": "registry:file",
+          "target": "components/ui/animated-counter.css"
         },
         {
           "path": "registry/ui/shared/chip-option.css",
@@ -4587,6 +4794,11 @@
           "target": "components/ui/newsletter-signup.tsx"
         },
         {
+          "path": "registry/ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "registry/ui/shared/loading-indicator.css",
           "type": "registry:file",
           "target": "components/ui/shared/loading-indicator.css"
@@ -4625,6 +4837,16 @@
           "path": "registry/ui/input.css",
           "type": "registry:file",
           "target": "components/ui/input.css"
+        },
+        {
+          "path": "registry/ui/shared/section-title.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/section-title.css"
+        },
+        {
+          "path": "registry/ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
         }
       ],
       "categories": [
@@ -4635,45 +4857,6 @@
         "license": "MIT",
         "family": "reading-proof",
         "docs": "/docs/components/newsletter-signup"
-      }
-    },
-    {
-      "name": "newton-cradle",
-      "type": "registry:ui",
-      "title": "Newton cradle",
-      "description": "A desk cradle as a loading indicator. The end ball swings out and falls back, the row passes the knock along and the ball at the other end swings in turn. The swing slows at the top and quickens through the bottom, as a real pendulum does.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://caliperui.site/r/styles.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/lib/cn.ts",
-          "type": "registry:ui",
-          "target": "components/ui/lib/cn.ts"
-        },
-        {
-          "path": "registry/ui/newton-cradle.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/newton-cradle.tsx"
-        },
-        {
-          "path": "registry/ui/newton-cradle.css",
-          "type": "registry:file",
-          "target": "components/ui/newton-cradle.css"
-        }
-      ],
-      "categories": [
-        "motion"
-      ],
-      "meta": {
-        "tier": "free",
-        "license": "MIT",
-        "family": "surfaces",
-        "docs": "/docs/components/newton-cradle"
       }
     },
     {
@@ -4841,11 +5024,6 @@
       ],
       "files": [
         {
-          "path": "registry/ui/glide-highlight.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/glide-highlight.tsx"
-        },
-        {
           "path": "registry/ui/label.tsx",
           "type": "registry:ui",
           "target": "components/ui/label.tsx"
@@ -4859,11 +5037,6 @@
           "path": "registry/ui/otp-input.tsx",
           "type": "registry:ui",
           "target": "components/ui/otp-input.tsx"
-        },
-        {
-          "path": "registry/ui/glide-highlight.css",
-          "type": "registry:file",
-          "target": "components/ui/glide-highlight.css"
         },
         {
           "path": "registry/ui/otp-input.css",
@@ -5341,6 +5514,45 @@
       }
     },
     {
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Reveal",
+      "description": "Uncovers an image or a section as it scrolls into view, or when told to: a wipe from any edge, an iris from the middle, or blinds that open in stripes. Every effect cuts the content itself, and the content settles from a touch larger behind the edge.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://caliperui.site/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/lib/cn.ts",
+          "type": "registry:ui",
+          "target": "components/ui/lib/cn.ts"
+        },
+        {
+          "path": "registry/ui/reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reveal.tsx"
+        },
+        {
+          "path": "registry/ui/reveal.css",
+          "type": "registry:file",
+          "target": "components/ui/reveal.css"
+        }
+      ],
+      "categories": [
+        "motion"
+      ],
+      "meta": {
+        "tier": "free",
+        "license": "MIT",
+        "family": "media",
+        "docs": "/docs/components/reveal"
+      }
+    },
+    {
       "name": "ripple",
       "type": "registry:ui",
       "title": "Ripple",
@@ -5669,6 +5881,11 @@
           "path": "registry/ui/shared/segmented-plate.css",
           "type": "registry:file",
           "target": "components/ui/shared/segmented-plate.css"
+        },
+        {
+          "path": "registry/ui/segmented-control.css",
+          "type": "registry:file",
+          "target": "components/ui/segmented-control.css"
         }
       ],
       "categories": [
@@ -5754,6 +5971,11 @@
           "path": "registry/ui/shared/select.css",
           "type": "registry:file",
           "target": "components/ui/shared/select.css"
+        },
+        {
+          "path": "registry/ui/shared/select-menu-chevron.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/select-menu-chevron.css"
         },
         {
           "path": "registry/ui/shared/input-2.css",
@@ -5955,6 +6177,11 @@
           "target": "components/ui/password-field.tsx"
         },
         {
+          "path": "registry/ui/shake.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shake.tsx"
+        },
+        {
           "path": "registry/ui/sign-in-form.tsx",
           "type": "registry:ui",
           "target": "components/ui/sign-in-form.tsx"
@@ -6028,6 +6255,11 @@
           "path": "registry/ui/password-field.css",
           "type": "registry:file",
           "target": "components/ui/password-field.css"
+        },
+        {
+          "path": "registry/ui/shake.css",
+          "type": "registry:file",
+          "target": "components/ui/shake.css"
         }
       ],
       "categories": [
@@ -6306,45 +6538,6 @@
       }
     },
     {
-      "name": "spirit-level",
-      "type": "registry:ui",
-      "title": "Spirit level",
-      "description": "A carpenter's level. The bubble drifts to the high side and settles with one small overshoot; inside the tolerance the tube turns green and reads Level.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://caliperui.site/r/styles.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/lib/cn.ts",
-          "type": "registry:ui",
-          "target": "components/ui/lib/cn.ts"
-        },
-        {
-          "path": "registry/ui/spirit-level.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/spirit-level.tsx"
-        },
-        {
-          "path": "registry/ui/spirit-level.css",
-          "type": "registry:file",
-          "target": "components/ui/spirit-level.css"
-        }
-      ],
-      "categories": [
-        "motion"
-      ],
-      "meta": {
-        "tier": "free",
-        "license": "MIT",
-        "family": "changing-values",
-        "docs": "/docs/components/spirit-level"
-      }
-    },
-    {
       "name": "split-bar",
       "type": "registry:ui",
       "title": "Split bar",
@@ -6539,10 +6732,10 @@
       }
     },
     {
-      "name": "status-light",
+      "name": "status-signal",
       "type": "registry:ui",
-      "title": "Status light",
-      "description": "A three-lamp signal for a service or a build: red, amber, green. One lamp lights at a time; the others stay dark. Running breathes the amber lamp and idle lights none. Lamps come on quickly and fade out slowly, as a bulb does.",
+      "title": "Status signal",
+      "description": "Health in three lamps: down, degraded, healthy. Unlit lamps are hairline rings and the one that applies is filled, so the position reads before the colour does. Running breathes the middle lamp and idle fills none, and the state is always written beside it.",
       "dependencies": [
         "clsx",
         "tailwind-merge"
@@ -6557,14 +6750,14 @@
           "target": "components/ui/lib/cn.ts"
         },
         {
-          "path": "registry/ui/status-light.tsx",
+          "path": "registry/ui/status-signal.tsx",
           "type": "registry:ui",
-          "target": "components/ui/status-light.tsx"
+          "target": "components/ui/status-signal.tsx"
         },
         {
-          "path": "registry/ui/status-light.css",
+          "path": "registry/ui/status-signal.css",
           "type": "registry:file",
-          "target": "components/ui/status-light.css"
+          "target": "components/ui/status-signal.css"
         }
       ],
       "categories": [
@@ -6574,7 +6767,7 @@
         "tier": "free",
         "license": "MIT",
         "family": "changing-values",
-        "docs": "/docs/components/status-light"
+        "docs": "/docs/components/status-signal"
       }
     },
     {
@@ -6701,6 +6894,7 @@
         "@radix-ui/react-slot",
         "@radix-ui/react-tabs",
         "clsx",
+        "lucide-react",
         "tailwind-merge"
       ],
       "registryDependencies": [
@@ -6859,6 +7053,11 @@
           "path": "registry/ui/avatar.css",
           "type": "registry:file",
           "target": "components/ui/avatar.css"
+        },
+        {
+          "path": "registry/ui/shared/block.css",
+          "type": "registry:file",
+          "target": "components/ui/shared/block.css"
         },
         {
           "path": "registry/ui/block-concept.css",
@@ -7345,6 +7544,11 @@
           "target": "components/ui/shared/segmented-plate.css"
         },
         {
+          "path": "registry/ui/segmented-control.css",
+          "type": "registry:file",
+          "target": "components/ui/segmented-control.css"
+        },
+        {
           "path": "registry/ui/unit-field.css",
           "type": "registry:file",
           "target": "components/ui/unit-field.css"
@@ -7419,45 +7623,6 @@
         "license": "MIT",
         "family": "identity-navigation",
         "docs": "/docs/components/user-menu"
-      }
-    },
-    {
-      "name": "wavy-progress",
-      "type": "registry:ui",
-      "title": "Wavy progress",
-      "description": "Progress drawn as a travelling wave: the done part ripples while work is happening, the rest is a flat track that ends in a stop mark, and the wave lies flat once the work is finished. As a bar or a ring, with an indeterminate sweep when the amount is unknown.",
-      "dependencies": [
-        "clsx",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://caliperui.site/r/styles.json"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/lib/cn.ts",
-          "type": "registry:ui",
-          "target": "components/ui/lib/cn.ts"
-        },
-        {
-          "path": "registry/ui/wavy-progress.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/wavy-progress.tsx"
-        },
-        {
-          "path": "registry/ui/wavy-progress.css",
-          "type": "registry:file",
-          "target": "components/ui/wavy-progress.css"
-        }
-      ],
-      "categories": [
-        "motion"
-      ],
-      "meta": {
-        "tier": "free",
-        "license": "MIT",
-        "family": "changing-values",
-        "docs": "/docs/components/wavy-progress"
       }
     }
   ]

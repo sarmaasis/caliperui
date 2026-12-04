@@ -1,0 +1,13 @@
+/* shake.tsx's styles; it imports this file. Edit freely. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  [data-slot="shake"][data-shaking] { animation: caliper-shake 360ms var(--ease-out); }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* No movement and no extra frame (the field's own invalid ring marks the error): a brief dim says "no". */
+    [data-slot="shake"][data-shaking] { animation: caliper-shake-dim 360ms var(--ease-out); }
+    @keyframes caliper-shake-dim { 35% { opacity: 0.55; } }
+  }
+}
+@keyframes caliper-shake { 0%, 100% { translate: 0; } 20% { translate: -6px; } 40% { translate: 5px; } 60% { translate: -3px; } 80% { translate: 2px; } }

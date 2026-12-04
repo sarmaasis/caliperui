@@ -4,12 +4,12 @@
 @layer components {
   /* Description list: pairs side by side once there is room. */
   [data-slot="description-list"] dl { display: grid; margin: 0; }
-  [data-slot="description-row"] { display: grid; gap: 2px; padding-block: 10px; border-bottom: 1px solid var(--border); min-width: 0; }
+  [data-slot="description-row"] { display: grid; gap: 2px; padding-block: 8px; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); min-width: 0; }
   [data-slot="description-row"]:last-child { border-bottom: 0; }
   [data-slot="description-row"] dt { font-size: 13px; color: var(--muted-foreground); }
   [data-slot="description-row"] dd { margin: 0; min-width: 0; font-size: 14px; line-height: 20px; color: var(--foreground); }
   @container (min-width: 480px) {
-    [data-slot="description-row"] { grid-template-columns: minmax(120px, 34%) minmax(0, 1fr); gap: 16px; align-items: start; }
+    [data-slot="description-row"] { grid-template-columns: minmax(112px, 28%) minmax(0, 1fr); gap: 24px; align-items: start; }
     [data-slot="description-row"] dt { line-height: 20px; padding-top: 6px; }
     [data-slot="description-row"] dd { display: flex; min-height: 32px; padding-top: 6px; }
   }
@@ -19,7 +19,7 @@
   }
   [data-slot="description-value"] { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; width: 100%; min-width: 0; }
   [data-slot="description-row"] dd > [data-slot="description-edit"] { margin-top: -6px; }
-  [data-slot="description-value"] [data-mono] { font-size: 13px; font-variant-numeric: tabular-nums; }
+  [data-slot="description-value"] [data-mono] { font-size: 13px; font-family: var(--font-figure); font-variant-numeric: tabular-nums; }
   [data-slot="description-value"] [data-empty] { color: var(--muted-foreground); }
   [data-slot="description-actions"] { display: inline-flex; flex: none; gap: 2px; margin-block: -6px; opacity: 0; transition: opacity var(--duration-fast) var(--ease-out); }
   [data-slot="description-row"]:is(:hover, :focus-within) [data-slot="description-actions"] { opacity: 1; }

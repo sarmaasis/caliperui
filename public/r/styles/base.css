@@ -20,6 +20,8 @@
   .lucide {
     stroke-width: 1.75;
   }
+  /* One data voice: figures inside parts are tabular mono at a medium weight, never bold sans. */
+  :is([data-slot] .tabular-nums, .tabular-nums[data-slot], [data-slot="chart-tip-row"] strong) { font-family: var(--font-figure); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
 }
 
 html[data-theme-reveal]::view-transition-old(root),
@@ -41,6 +43,12 @@ html[data-theme-reveal="wipe"]::view-transition-new(root) {
 }
 @layer components {
   [data-variant="lines"] { display: grid; width: 100%; max-width: 20rem; }
+  [data-slot="contrib"] { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  [data-slot="contrib"] button { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.35rem 0.5rem; border-radius: 0.5rem; transition: background var(--duration-fast); }
+  [data-slot="contrib"] button:hover, [data-slot="contrib"] button[aria-pressed="true"] { background: var(--muted); }
+  [data-slot="contrib"] button:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+  /* A visual that runs off the tile: flush with the bottom edge, faded so the cut reads as intended. */
+  [data-slot="bento-bleed"] { margin-bottom: -1.5rem; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent); mask-image: linear-gradient(to bottom, #000 62%, transparent); }
   [data-slot="template-frame"] { border: 1px solid var(--border); border-radius: 1rem; background: var(--background); overflow: hidden; min-width: 0; }
   [data-slot="template-bar"] { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); background: var(--surface); font-size: 0.75rem; color: var(--muted-foreground); }
   [data-slot="template-bar"] i { width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--border); }
@@ -55,6 +63,16 @@ html[data-theme-reveal="wipe"]::view-transition-new(root) {
     background-size: 48px 48px;
     background-position: center top;
     mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 100%);
+  }
+  [data-slot="block-dots"] {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: radial-gradient(var(--k-stage-dot) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="block-plan"] { transition: none; }
   }
 
   [data-chart-measuring], [data-chart-measuring] * { transition: none !important; }
@@ -72,11 +90,46 @@ html[data-theme-reveal="wipe"]::view-transition-new(root) {
     min-width: 0;
     container-type: inline-size;
   }
+  /* Their own container, so the phone layouts follow the part and not whatever wraps it. */
+  [data-depth-set] { width: 100%; container-type: inline-size; }
   /* A bare text box with no focus style of its own (a hand-built input with a border) gets one ring drawn over its edge.
      Zero specificity, so any component rule or outline-none utility wins. */
   :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"]), textarea):where(:focus-visible) {
     outline: 2px solid var(--ring);
     outline-offset: -1px;
+  }
+  [data-slot="beam-pause"] { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--muted-foreground); }
+  [data-slot="beam-pause"]:hover { color: var(--foreground); background: var(--muted); }
+  [data-slot="beam-pause"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  [data-slot="beam-pause"] svg { width: 14px; height: 14px; }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="beam-pause"] { visibility: hidden; }
+  }
+  [data-slot="logo-cloud-editions-toggle"] {
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding-inline: 10px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--background); color: var(--muted-foreground); font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+  }
+  [data-slot="logo-cloud-editions-toggle"]:hover { background: var(--muted); color: var(--foreground); }
+  [data-slot="logo-cloud-editions-toggle"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="logo-cloud-editions-toggle"] { transition: none; }
+  }
+}
+
+/* Unlayered on purpose: large figures set with utility classes still take the medium weight of the data voice. */
+:is([data-slot] .tabular-nums, .tabular-nums[data-slot]):is(.text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl) { font-weight: 500; letter-spacing: -0.03em; }
+@layer components {
+  @keyframes caliper-badge-pop {
+    from {
+      scale: 0.4;
+    }
+  }
+  @keyframes caliper-check-draw {
+    from {
+      stroke-dashoffset: 24;
+    }
   }
   @keyframes caliper-select-in {
     from {
@@ -88,6 +141,16 @@ html[data-theme-reveal="wipe"]::view-transition-new(root) {
     40% {
       transform: scaleX(1.07);
     }
+  }
+  @keyframes caliper-menu-exit { to { visibility: visible; } }
+}
+
+@keyframes caliper-sparkline {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
   }
 }
 
@@ -273,11 +336,6 @@ html[data-theme-reveal="wipe"]::view-transition-new(root) {
       stroke-dashoffset: 0;
     }
   }
-  @keyframes caliper-ring-fill {
-    from {
-      stroke-dasharray: 0 100;
-    }
-  }
   @keyframes caliper-heat-in {
     from {
       opacity: 0;
@@ -331,9 +389,12 @@ html[data-theme-reveal="wipe"]::view-transition-new(root) {
   @keyframes rec-pulse { 50% { opacity: 0.25; } }
   @keyframes vt-pulse { 50% { opacity: 0.45; } }
   @keyframes think-in { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes drill-grow { from { transform: scaleX(0); } }
+  @keyframes mrr-row { from { opacity: 0; translate: 0 6px; } }
   @keyframes caliper-faq-open { from { opacity: 0; translate: 0 -6px; } }
   @media (prefers-reduced-motion: no-preference) {
-    @keyframes caliper-select-in { from { background-color: transparent; } }
+    /* Its own name: it once shared "caliper-select-in" with the select list's entrance, and the later rule won both. */
+    @keyframes caliper-selected-in { from { background-color: transparent; } }
   }
   @keyframes caliper-unsaved-in { from { opacity: 0; transform: translateY(12px); } }
   @media (prefers-reduced-motion: no-preference) {
@@ -347,13 +408,14 @@ html[data-theme-reveal="wipe"]::view-transition-new(root) {
   @keyframes caliper-mc-fill-x { from { transform: scaleX(0); } }
   @keyframes caliper-mc-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
   @keyframes caliper-mc-fade { from { opacity: 0; } }
-  @keyframes caliper-live-ring { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(2.8); } }
-  @keyframes caliper-live-blink { to { opacity: 0.3; } }
   @keyframes caliper-block-arrive { from { opacity: 0; transform: translateY(calc(var(--motion-showcase-distance) / 2)); } }
   @keyframes caliper-live-good { from { background-color: color-mix(in srgb, var(--success) 30%, transparent); } }
   @keyframes caliper-live-bad { from { background-color: color-mix(in srgb, var(--destructive) 28%, transparent); } }
   @keyframes crm-bar-in { from { transform: scaleX(0); } }
 }
+
+@property --scroll-shadow-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --scroll-shadow-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @keyframes caliper-pop-in { from { opacity: 0; scale: 0.6; } }
 @keyframes caliper-arrive-left { from { opacity: 0; translate: -24px 0; } }
 @keyframes caliper-arrive-right { from { opacity: 0; translate: 24px 0; } }
@@ -364,9 +426,11 @@ html[data-theme-reveal="wipe"]::view-transition-new(root) {
   @keyframes caliper-status-in { from { opacity: 0; translate: 0 3px; } }
   @keyframes caliper-status-in { from { opacity: 0; translate: 0 4px; } }
   @keyframes caliper-pill-open { from { opacity: 0; transform: translateY(6px) scale(0.97); } }
-  @keyframes caliper-chart-rise { from { transform: scaleY(0); } }
   @keyframes caliper-chart-sweep { from { width: 0; } }
   @keyframes caliper-chart-arc { from { stroke-dashoffset: var(--len); } }
-  @keyframes caliper-chart-fade { from { opacity: 0; } }
   @keyframes ts-in { from { opacity: 0; transform: scale(0.97); } }
+  @keyframes caliper-ai-rise { from { opacity: 0; translate: 0 4px; } }
+  @keyframes caliper-ai-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  @keyframes caliper-ai-breathe { 50% { opacity: 0.45; } }
+  @keyframes caliper-ayd-grow { from { scale: 0 1; } }
 }

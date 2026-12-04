@@ -244,7 +244,7 @@ export function Calendar({
                 aria-disabled={isDisabled || undefined}
                 aria-label={[formatISODate(cell.iso), mark, reason && `unavailable: ${reason}`].filter(Boolean).join(", ")}
                 data-mark={mark ? true : undefined}
-                className="relative z-10 grid aspect-square w-full max-w-9 place-items-center text-sm outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-disabled:opacity-35 data-[outside=true]:text-muted-foreground data-[selected=true]:text-accent-foreground"
+                className="relative z-10 grid aspect-square w-full max-w-9 place-items-center justify-self-center text-sm outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring aria-disabled:opacity-35 data-[outside=true]:text-muted-foreground data-[selected=true]:text-accent-foreground"
                 onMouseEnter={() => onHover?.(cell.iso)}
                 onClick={() => {
                   if (!isDisabled) onSelect?.(cell.iso);

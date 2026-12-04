@@ -2,15 +2,10 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-  [data-slot="block-dots"] {
-    position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background-image: radial-gradient(var(--k-stage-dot) 1px, transparent 1.5px);
-    background-size: 22px 22px;
-    mask-image: linear-gradient(to bottom, #000, transparent 85%);
-  }
-
   /* The closing band inverts its actions. */
   [data-slot="cta-band"] [data-slot="block-dots"] { --k-stage-dot: rgb(255 255 255 / 14%); }
+  /* The product rises from the panel's bottom edge: the window's frame makes the crop read as a choice. */
+  [data-slot="cta-media"] { height: clamp(250px, 32cqi, 330px); overflow: hidden; text-align: left; color: var(--k-ink); }
   [data-slot="cta-band"] [data-slot="block-button"][data-kind="primary"] { background: var(--k-bg); color: var(--k-ink); }
   [data-slot="cta-band"] [data-slot="block-button"][data-kind="secondary"] { background: transparent; color: inherit; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
   @media (hover: hover) {
@@ -18,4 +13,19 @@
     [data-slot="cta-band"] [data-slot="block-button"][data-kind="secondary"]:hover { background: rgb(255 255 255 / 8%); box-shadow: inset 0 0 0 1px currentColor; }
   }
   [data-slot="cta-band"] [data-slot="block-button"]:focus-visible { outline-color: currentColor; }
+  /* A customer's words beside the window from 960px (never over it, so the product stays whole); above it when narrower. */
+  [data-slot="cta-stage"] { display: grid; gap: 20px; }
+  [data-slot="cta-quote"] { display: grid; gap: 14px; max-width: 480px; margin: 0; padding: 20px 22px; border-radius: var(--k-radius-lg); background: var(--k-bg); color: var(--k-ink); text-align: left; box-shadow: 0 0 0 1px var(--k-line), 0 24px 48px -12px rgb(0 0 0 / 35%); }
+  [data-slot="cta-quote"] blockquote { margin: 0; }
+  [data-slot="cta-quote"] blockquote p { margin: 0; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+  [data-slot="cta-quote"] figcaption { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 1.3; }
+  [data-slot="cta-quote"] figcaption img { width: 36px; height: 36px; flex: none; border-radius: 999px; object-fit: cover; }
+  [data-slot="cta-quote"] figcaption > span { display: grid; }
+  [data-slot="cta-quote"] figcaption b { font-weight: 600; }
+  [data-slot="cta-quote"] figcaption b + span { color: var(--k-muted); }
+  @container (min-width: 960px) {
+    [data-slot="cta-stage"][data-quote] { grid-template-columns: minmax(0, 1fr) min(320px, 30%); gap: clamp(24px, 3cqi, 40px); }
+    [data-slot="cta-stage"][data-quote] [data-slot="cta-media"] { grid-column: 1; grid-row: 1; }
+    [data-slot="cta-quote"] { grid-column: 2; grid-row: 1; align-self: start; margin-top: clamp(24px, 4cqi, 56px); }
+  }
 }
